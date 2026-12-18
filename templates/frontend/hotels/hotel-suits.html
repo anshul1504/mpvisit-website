@@ -2,7 +2,7 @@
 {% load static %}
 {% block content %}
     <div class="breadcrumb-section"
-         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3) 101.02% ), url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}')">
+         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3) 101.02% ), url('{% static "frontend/images/banners/orchha.jpg" %}')">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 d-flex justify-content-center">
@@ -19,271 +19,57 @@
             </div>
         </div>
     </div>
-    <!-- Start Room Details section -->
-    <div class="room-suits-page pt-120 mb-120">
+    <div class="mp-packages-page mp-hotels-page mb-120">
         <div class="container">
-            <div class="row g-lg-4 gy-5">
-                <div class="col-xl-4 d-none d-xl-block">
-                    <div class="sidebar-area">
-                        <form method="get" id="hotelFilterForm">
-                            <!-- SEARCH -->
-                            <div class="single-widget mb-30">
-                                <h5 class="widget-title">Search Here</h5>
-                                <div class="search-box">
-                                    <input type="text"
-                                           name="q"
-                                           placeholder="Search Here"
-                                           value="{{ request.GET.q }}">
-                                    <button type="submit">
-                                        <i class="bx bx-search"></i>
-                                    </button>
-                                </div>
+            <form method="get" id="hotelFilterForm" class="mp-filterbar">
+                <div class="mp-fb-field mp-fb-grow"><label>Search</label><input type="search" name="q" value="{{ q }}" placeholder="Hotel or city..." class="mp-fb-input"></div>
+                <div class="mp-fb-field"><label>City</label>
+                    <select name="city" onchange="this.form.submit()"><option value="">All Cities</option>{% for c in cities %}<option value="{{ c.id }}" {% if selected_city == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+                <div class="mp-fb-field"><label>Star Rating</label>
+                    <select name="star_rating" onchange="this.form.submit()"><option value="">Any</option>{% for s in hotel_stars %}<option value="{{ s }}" {% if selected_star == s|stringformat:"s" %}selected{% endif %}>{{ s }} Star</option>{% endfor %}</select></div>
+                <div class="mp-fb-field"><label>Price</label>
+                    <select name="price_type" onchange="this.form.submit()"><option value="">Any</option><option value="fixed" {% if selected_ptype == "fixed" %}selected{% endif %}>Fixed Price</option><option value="on_request" {% if selected_ptype == "on_request" %}selected{% endif %}>On Request</option></select></div>
+                <div class="mp-fb-field"><label>Sort By</label>
+                    <select name="sort" onchange="this.form.submit()"><option value="">City</option><option value="stars" {% if selected_sort == "stars" %}selected{% endif %}>Star Rating</option><option value="name" {% if selected_sort == "name" %}selected{% endif %}>Name (A-Z)</option></select></div>
+                <button type="submit" class="mp-fb-go"><i class="bi bi-search"></i></button>
+                {% if q or selected_city or selected_star or selected_ptype or selected_sort %}<a href="{% url 'hotels:list' %}" class="mp-fb-clear"><i class="bi bi-x-circle"></i> Clear</a>{% endif %}
+            </form>
+            <p class="mp-result-count">Showing <strong>{{ total }}</strong> hotel{{ total|pluralize }}{% if page_obj.paginator.num_pages > 1 %} &middot; Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}{% endif %}</p>
+            <div class="row g-4">
+                {% for hotel in hotels %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="mp-hotel-card">
+                        <a href="{% url 'hotels:detail' hotel.slug %}" class="mp-hotel-img">
+                            {% if hotel.cover_image %}<img src="{{ hotel.cover_image.url }}" alt="{{ hotel.name }}" loading="lazy">{% endif %}
+                            <span class="mp-hotel-city"><i class="bi bi-geo-alt-fill"></i> {{ hotel.city.name }}</span>
+                            {% if hotel.images.count %}<span class="mp-hotel-photos"><i class="bi bi-images"></i> {{ hotel.images.count|add:1 }}</span>{% endif %}
+                        </a>
+                        <div class="mp-hotel-body">
+                            <div class="mp-hotel-stars">{% for i in "12345" %}{% if forloop.counter <= hotel.star_rating %}<i class="bi bi-star-fill"></i>{% endif %}{% endfor %}</div>
+                            <h5><a href="{% url 'hotels:detail' hotel.slug %}">{{ hotel.name }}</a></h5>
+                            <p>{{ hotel.overview|striptags|truncatewords:16 }}</p>
+                            <div class="mp-hotel-foot">
+                                {% if hotel.price_type == "fixed" and hotel.starting_price %}
+                                    <div class="price-area"><h6>Starting From:</h6><span>&#8377;{{ hotel.starting_price|floatformat:0 }}</span></div>
+                                {% else %}
+                                    <a class="whatsapp-btn" target="_blank" rel="noopener" href="https://wa.me/{{ hotel.whatsapp_number|default:'919669667615' }}?text=Hi%20Team%2C%20I%20am%20interested%20in%20{{ hotel.name|urlencode }}%20({{ hotel.hotel_id }}).%20Kindly%20share%20tariff%20and%20availability."><i class="bx bxl-whatsapp"></i> Get Rates</a>
+                                {% endif %}
+                                <a href="{% url 'hotels:detail' hotel.slug %}" class="primary-btn2">View Details</a>
                             </div>
-                            <!-- CITY FILTER -->
-                            <div class="single-widget mb-30">
-                                <h5 class="widget-title">City</h5>
-                                <div class="checkbox-container">
-                                    <ul>
-                                        {% for city in cities %}
-                                            <li>
-                                                <label class="containerss">
-                                                    <input type="checkbox"
-                                                           name="city"
-                                                           value="{{ city.id }}"
-                                                           {% if city.id|stringformat:"s" in request.GET.getlist.city %}checked{% endif %}>
-                                                    <span class="checkmark"></span>
-                                                    <span class="text">{{ city.name }}</span>
-                                                </label>
-                                            </li>
-                                        {% endfor %}
-                                    </ul>
-                                </div>
-                            </div>
-                            <!-- PRICE TYPE -->
-                            <div class="single-widget mb-30">
-                                <h5 class="widget-title">Price Type</h5>
-                                <div class="checkbox-container">
-                                    <ul>
-                                        <li>
-                                            <label class="containerss">
-                                                <input type="checkbox"
-                                                       name="price_type"
-                                                       value="fixed"
-                                                       {% if "fixed" in request.GET.getlist.price_type %}checked{% endif %}>
-                                                <span class="checkmark"></span>
-                                                <span class="text">Fixed Price</span>
-                                            </label>
-                                        </li>
-                                        <li>
-                                            <label class="containerss">
-                                                <input type="checkbox"
-                                                       name="price_type"
-                                                       value="on_request"
-                                                       {% if "on_request" in request.GET.getlist.price_type %}checked{% endif %}>
-                                                <span class="checkmark"></span>
-                                                <span class="text">On Request</span>
-                                            </label>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <!-- STAR RATING -->
-                            <div class="single-widget mb-30">
-                                <h5 class="widget-title">Star Rating</h5>
-                                <div class="checkbox-container">
-                                    <ul>
-                                        <!-- 5 STAR -->
-                                        <li>
-                                            <label class="containerss">
-                                                <input type="checkbox"
-                                                       name="star_rating"
-                                                       value="5"
-                                                       {% if "5" in request.GET.getlist.star_rating %}checked{% endif %}>
-                                                <span class="checkmark"></span>
-                                                <span class="stars">
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                </span>
-                                            </label>
-                                        </li>
-                                        <!-- 4 STAR -->
-                                        <li>
-                                            <label class="containerss">
-                                                <input type="checkbox"
-                                                       name="star_rating"
-                                                       value="4"
-                                                       {% if "4" in request.GET.getlist.star_rating %}checked{% endif %}>
-                                                <span class="checkmark"></span>
-                                                <span class="stars">
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                </span>
-                                            </label>
-                                        </li>
-                                        <!-- 3 STAR -->
-                                        <li>
-                                            <label class="containerss">
-                                                <input type="checkbox"
-                                                       name="star_rating"
-                                                       value="3"
-                                                       {% if "3" in request.GET.getlist.star_rating %}checked{% endif %}>
-                                                <span class="checkmark"></span>
-                                                <span class="stars">
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                    <i class="bi bi-star-fill"></i>
-                                                </span>
-                                            </label>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <a href="{% url 'hotels:list' %}" class="primary-btn2 w-100 mt-20">Reset Filters</a>
-                        </form>
-                    </div>
-                </div>
-                <div class="col-xl-8 order-lg-2 order-1">
-                    {% for hotel in hotels %}
-                        <div class="room-suits-card mb-30">
-                            <div class="row g-0">
-                                <div class="col-md-4">
-                                    <div class="swiper hotel-img-slider">
-                                        <div class="swiper-wrapper">
-                                            <div class="swiper-slide">
-                                                <div class="room-img">
-                                                    {% if hotel.cover_image %}
-                                                        <img src="{{ hotel.cover_image.url }}" alt="{{ hotel.name }}">
-                                                    {% else %}
-                                                        <img src="{% static 'frontend/images/placeholder/hotel.jpg' %}"
-                                                             alt="{{ hotel.name }}">
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-pagination5"></div>
-                                    </div>
-                                </div>
-                                <div class="col-md-8">
-                                    <div class="room-content">
-                                        <div class="content-top">
-                                            <div class="reviews">
-                                                <ul>
-                                                    {% for i in "12345"|slice:":hotel.star_rating" %}
-                                                        <li>
-                                                            <i class="bi bi-star-fill"></i>
-                                                        </li>
-                                                    {% endfor %}
-                                                </ul>
-                                            </div>
-                                            <h5>
-                                                <a href="{% url 'hotels:detail' hotel.slug %}">{{ hotel.name }}</a>
-                                            </h5>
-                                            <ul class="loaction-area">
-                                                <li>
-                                                    <i class="bi bi-geo-alt"></i>{{ hotel.city.name }}
-                                                </li>
-                                            </ul>
-                                            {% if hotel.facilities.all %}
-                                                <ul class="facilisis simple">
-                                                    {% for facility in hotel.facilities.all %}
-                                                        <li>
-                                                            {% if facility.icon_class %}
-                                                                <i class="{{ facility.icon_class }}"></i>
-                                                            {% else %}
-                                                                <i class="bi bi-check-circle"></i>
-                                                            {% endif %}
-                                                            {{ facility.name }}
-                                                        </li>
-                                                    {% endfor %}
-                                                </ul>
-                                            {% endif %}
-                                            {% if hotel.overview %}<p class="hotel-overview">{{ hotel.overview|striptags|truncatewords:18 }}</p>{% endif %}
-                                        </div>
-                                        <div class="content-bottom">
-                                            <div class="card-content-bottom">
-                                                {% if hotel.price_type == "fixed" and hotel.starting_price %}
-                                                    <div class="price-area">
-                                                        <h6>Starting From:</h6>
-                                                        <span>₹{{ hotel.starting_price }}</span>
-                                                        <p>TAXES INCL / NIGHT</p>
-                                                    </div>
-                                                {% elif hotel.price_type == "on_request" %}
-                                                    <div class="price-area">
-                                                        <a href="https://wa.me/{{ hotel.whatsapp_number|default:'919999999999' }}?text= Hi%20Team,%0A I%20am%20interested%20in%20the%20following%20hotel:%0A %0A Hotel%20ID:%20{{ hotel.hotel_id }}%0A Hotel:%20{{ hotel.name }}%0A City:%20{{ hotel.city.name }}%0A %0A Kindly%20share%20price%20and%20availability."
-                                                           target="_blank"
-                                                           class="primary-btn2">
-                                                            <i class="bx bxl-whatsapp"></i> WhatsApp Now
-                                                        </a>
-                                                    </div>
-                                                {% endif %}
-                                                <a href="{% url 'hotels:detail' hotel.slug %}" class="primary-btn2">View Details</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% empty %}
-                        <div class="mp-empty"><i class="bi bi-compass"></i><h5>No hotels listed right now</h5><p>New options are being added. Share your requirements and our team will arrange a customised quote.</p><a class="primary-btn1" href="https://wa.me/919669667615?text=Hi%20MP%20Visit%2C%20I%20need%20help%20with%20a%20hotel%20booking" target="_blank">Ask on WhatsApp</a> <a class="primary-btn1 mp-outline" href="/pages/contact/">Contact Us</a></div>
-                    {% endfor %}
-                    <div class="row mt-70">
-                        <div class="col-lg-12">
-                            <nav class="inner-pagination-area">
-                                <ul class="pagination-list">
-                                    {% if page_obj.has_previous %}
-                                        <li>
-                                            <a href="?page={{ page_obj.previous_page_number }}&{{ request.GET.urlencode }}"
-                                               class="shop-pagi-btn">
-                                                <i class="bi bi-chevron-left"></i>
-                                            </a>
-                                        </li>
-                                    {% endif %}
-                                    {% for num in page_obj.paginator.page_range %}
-                                        {% if page_obj.number == num %}
-                                            <li>
-                                                <a href="#" class="active">{{ num }}</a>
-                                            </li>
-                                        {% else %}
-                                            <li>
-                                                <a href="?page={{ num }}&{{ request.GET.urlencode }}">{{ num }}</a>
-                                            </li>
-                                        {% endif %}
-                                    {% endfor %}
-                                    {% if page_obj.has_next %}
-                                        <li>
-                                            <a href="?page={{ page_obj.next_page_number }}&{{ request.GET.urlencode }}"
-                                               class="shop-pagi-btn">
-                                                <i class="bi bi-chevron-right"></i>
-                                            </a>
-                                        </li>
-                                    {% endif %}
-                                </ul>
-                            </nav>
                         </div>
                     </div>
                 </div>
+                {% empty %}
+                <div class="col-12 mp-empty text-center"><h5>No hotels match these filters</h5><p>Try clearing a filter, or message us and we will arrange a stay for you.</p><a href="{% url 'hotels:list' %}" class="primary-btn1">Clear Filters</a></div>
+                {% endfor %}
             </div>
+            {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="mp-pagination" aria-label="Hotel pages">
+                {% if page_obj.has_previous %}<a class="mp-pg-btn" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}"><i class="bi bi-chevron-left"></i> Prev</a>{% else %}<span class="mp-pg-btn disabled"><i class="bi bi-chevron-left"></i> Prev</span>{% endif %}
+                {% for n in page_range %}{% if n == page_obj.paginator.ELLIPSIS %}<span class="mp-pg-dots">&hellip;</span>{% elif n == page_obj.number %}<span class="mp-pg-num active">{{ n }}</span>{% else %}<a class="mp-pg-num" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ n }}">{{ n }}</a>{% endif %}{% endfor %}
+                {% if page_obj.has_next %}<a class="mp-pg-btn" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Next <i class="bi bi-chevron-right"></i></a>{% else %}<span class="mp-pg-btn disabled">Next <i class="bi bi-chevron-right"></i></span>{% endif %}
+            </nav>
+            {% endif %}
         </div>
     </div>
-    <!-- End Room Details section -->
-    <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("hotelFilterForm");
-
-    if (!form) return;
-
-    const inputs = form.querySelectorAll("input[type='checkbox'], input[type='text']");
-
-    inputs.forEach(function (input) {
-        input.addEventListener("change", function () {
-            form.submit();
-        });
-    });
-});
-    </script>
 {% endblock %}

@@ -188,7 +188,7 @@ from django.conf import settings
 
 class TransportEnquiry(models.Model):
 
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
 
     vehicle = models.ForeignKey(
         Vehicle, on_delete=models.CASCADE, related_name="enquiries"

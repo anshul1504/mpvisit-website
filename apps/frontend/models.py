@@ -75,6 +75,7 @@ from django.db import models
 class Gallery(models.Model):
     title = models.CharField(max_length=100)
     image = models.ImageField(upload_to="gallery/")
+    location = models.CharField(max_length=80, blank=True, db_index=True, help_text="e.g. Ujjain, Pachmarhi - used for the gallery filter")
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

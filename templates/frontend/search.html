@@ -1,0 +1,31 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="breadcrumb-section" style="background-image: linear-gradient(270deg, rgba(0,0,0,.3), rgba(0,0,0,.3)), url('{% static "frontend/images/banners/mandu.jpg" %}')">
+  <div class="container"><div class="row"><div class="col-lg-12 d-flex justify-content-center"><div class="banner-content">
+    <h1>Search</h1><ul class="breadcrumb-list"><li><a href="{% url 'frontend:home' %}">Home</a></li><li>Search</li></ul>
+  </div></div></div></div>
+</div>
+<section class="mp-search-page pt-80 mb-120"><div class="container">
+  <form action="{% url 'frontend:search' %}" method="get" class="mp-search-form">
+    <i class="bi bi-search"></i><input type="search" name="q" value="{{ q }}" placeholder="Search tours, destinations, hotels, activities, blogs..." autofocus>
+    <button type="submit" class="primary-btn1">Search</button>
+  </form>
+  {% if q %}<p class="mp-result-count">{{ total }} result{{ total|pluralize }} for <strong>&ldquo;{{ q }}&rdquo;</strong></p>{% endif %}
+
+  {% if packages %}<h4 class="mp-sr-h">Tour Packages</h4><div class="row g-4 mb-50">{% for p in packages %}
+    <div class="col-lg-3 col-sm-6"><a class="mp-sr-card" href="{% url 'tours:package-detail' p.slug %}">{% if p.cover_image %}<img src="{{ p.cover_image.url }}" alt="{{ p.title }}">{% endif %}<div><h6>{{ p.title }}</h6><small>{{ p.days }}D / {{ p.nights }}N</small></div></a></div>{% endfor %}</div>{% endif %}
+  {% if destinations %}<h4 class="mp-sr-h">Destinations</h4><div class="row g-4 mb-50">{% for d in destinations %}
+    <div class="col-lg-3 col-sm-6"><a class="mp-sr-card" href="{% url 'tours:destination-detail' d.slug %}">{% if d.image %}<img src="{{ d.image.url }}" alt="{{ d.name }}">{% endif %}<div><h6>{{ d.name }}</h6><small>Destination</small></div></a></div>{% endfor %}</div>{% endif %}
+  {% if hotels %}<h4 class="mp-sr-h">Hotels</h4><div class="row g-4 mb-50">{% for h in hotels %}
+    <div class="col-lg-3 col-sm-6"><a class="mp-sr-card" href="{% url 'hotels:detail' h.slug %}">{% if h.cover_image %}<img src="{{ h.cover_image.url }}" alt="{{ h.name }}">{% endif %}<div><h6>{{ h.name }}</h6><small>{{ h.city.name }}</small></div></a></div>{% endfor %}</div>{% endif %}
+  {% if activities %}<h4 class="mp-sr-h">Activities</h4><div class="row g-4 mb-50">{% for a in activities %}
+    <div class="col-lg-3 col-sm-6"><a class="mp-sr-card" href="{% url 'activities:detail' a.slug %}">{% if a.cover_image %}<img src="{{ a.cover_image.url }}" alt="{{ a.title }}">{% endif %}<div><h6>{{ a.title }}</h6><small>Activity</small></div></a></div>{% endfor %}</div>{% endif %}
+  {% if blogs %}<h4 class="mp-sr-h">Blog</h4><div class="row g-4 mb-50">{% for b in blogs %}
+    <div class="col-lg-3 col-sm-6"><a class="mp-sr-card" href="{% url 'blog:blog-details' b.slug %}">{% if b.image %}<img src="{{ b.image.url }}" alt="{{ b.title }}">{% endif %}<div><h6>{{ b.title }}</h6><small>Article</small></div></a></div>{% endfor %}</div>{% endif %}
+
+  {% if q and not total %}<div class="mp-empty text-center"><h5>No results found</h5><p>Try a different keyword such as &ldquo;Ujjain&rdquo;, &ldquo;Kanha&rdquo; or &ldquo;Pachmarhi&rdquo;.</p><a href="{% url 'tours:package-grid' %}" class="primary-btn1">Browse All Packages</a></div>{% endif %}
+  {% if not q %}<div class="mp-sr-tags"><span>Popular:</span>{% for k in "Ujjain,Omkareshwar,Pachmarhi,Kanha,Bandhavgarh,Mandu,Gwalior,Khajuraho"|make_list %}{% endfor %}
+    <a href="?q=Ujjain">Ujjain</a><a href="?q=Omkareshwar">Omkareshwar</a><a href="?q=Pachmarhi">Pachmarhi</a><a href="?q=Kanha">Kanha</a><a href="?q=Bandhavgarh">Bandhavgarh</a><a href="?q=Mandu">Mandu</a><a href="?q=Gwalior">Gwalior</a></div>{% endif %}
+</div></section>
+{% endblock %}

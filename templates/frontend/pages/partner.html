@@ -1,0 +1,21 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+    <div class="breadcrumb-section"
+         style="background-image: linear-gradient(270deg, rgba(0,0,0,.3), rgba(0,0,0,.3) 101.02%), url('{% static "frontend/images/banners/omkareshwar.jpg" %}')">
+        <div class="container"><div class="row"><div class="col-lg-12 d-flex justify-content-center">
+            <div class="banner-content text-center"><h1>Become a Partner</h1>
+                <ul class="breadcrumb-list"><li><a href="{% url 'frontend:home' %}">Home</a></li><li>Become a Partner</li></ul>
+            </div></div></div></div>
+    </div>
+    <div class="pt-120 pb-120"><div class="container">
+        <div class="section-title text-center mb-60"><span>B2B Partnership</span><h2>Grow Your Travel Business with MP Visit</h2>
+            <p class="mt-3">We are a Madhya Pradesh destination management company serving travel agents and tour operators across India.</p></div>
+        <div class="row g-4 mb-5"><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-cash-coin"></i><h5>Exclusive B2B Rates</h5><p>Net, transparent rates on hotels, transport and tour packages that protect your margin.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-file-earmark-pdf"></i><h5>White-Label Itineraries</h5><p>Download branded-free PDF and editable Word itineraries and send them under your own name.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-headset"></i><h5>Dedicated Support</h5><p>A single operations team before, during and after every tour.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-geo-alt"></i><h5>Local Network</h5><p>Trusted hotels, drivers and vendors across Madhya Pradesh.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-patch-check"></i><h5>Reliable Execution</h5><p>Clear confirmations, accurate vouchers and on-time service.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-sliders"></i><h5>Customised Packages</h5><p>Tailor-made itineraries for FIT, groups, corporates and weddings.</p></div></div></div>
+        <div class="mp-empty"><i class="bi bi-people"></i><h5>Register as a partner</h5>
+            <p>Send us your agency name and city on WhatsApp or email and we will share the partner rate card and onboarding details.</p>
+            <a class="primary-btn1" href="https://wa.me/919669667615?text=Hi%20MP%20Visit%2C%20I%20want%20to%20register%20as%20a%20B2B%20partner" target="_blank">WhatsApp: +91 96696 67615</a>
+            <a class="primary-btn1 mp-outline" href="mailto:info@mpvisit.in">info@mpvisit.in</a>
+            <a class="primary-btn1 mp-outline" href="{% url 'frontend:pages:contact' %}">Contact Form</a></div>
+    </div></div>
+{% endblock %}

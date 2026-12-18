@@ -42,14 +42,14 @@ def blog_details(request, slug):
     blog = get_object_or_404(Blog, slug=slug, is_published=True)
 
     if request.method == "POST":
-        if not request.user.is_authenticated:
-            return redirect("/")
-
-        Comment.objects.create(
-            blog=blog,
-            user=request.user,
-            message=request.POST.get("message"),
-        )
+        message = (request.POST.get("message") or "").strip()
+        if message:
+            Comment.objects.create(
+                blog=blog,
+                user=None,
+                name=(request.POST.get("name") or "Guest").strip()[:100],
+                message=message,
+            )
 
         return redirect("blog:blog-details", slug=slug)
 

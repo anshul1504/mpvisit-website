@@ -70,8 +70,8 @@ from .models import Gallery
 
 @admin.register(Gallery)
 class GalleryAdmin(admin.ModelAdmin):
-    list_display = ("title", "is_active", "created_at")
-    list_filter = ("is_active",)
+    list_display = ("title", "location", "is_active", "created_at")
+    list_filter = ("location", "is_active")
     search_fields = ("title",)
 
 

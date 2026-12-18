@@ -49,7 +49,6 @@ from django.shortcuts import get_object_or_404
 from .models import Activity, ActivityEnquiry
 
 
-@login_required
 def activity_enquiry(request):
     if request.method == "POST":
 
@@ -58,11 +57,11 @@ def activity_enquiry(request):
         )
 
         ActivityEnquiry.objects.create(
-            user=request.user,
+            user=None,
             activity=activity,
             phone=request.POST.get("phone"),
             preferred_date=request.POST.get("date") or None,
-            message=request.POST.get("message", ""),
+            message=f"Name: {request.POST.get('name', '')}\n" + request.POST.get("message", ""),
         )
 
         return JsonResponse({"success": True})

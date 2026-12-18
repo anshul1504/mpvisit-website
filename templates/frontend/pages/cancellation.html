@@ -1,0 +1,33 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+    <div class="breadcrumb-section"
+         style="background-image: linear-gradient(270deg, rgba(0,0,0,.3), rgba(0,0,0,.3) 101.02%), url('{% static "frontend/images/banners/indore.jpg" %}')">
+        <div class="container"><div class="row"><div class="col-lg-12 d-flex justify-content-center">
+            <div class="banner-content text-center"><h1>Cancellation &amp; Refund Policy</h1>
+                <ul class="breadcrumb-list"><li><a href="{% url 'frontend:home' %}">Home</a></li><li>Cancellation &amp; Refund Policy</li></ul>
+            </div></div></div></div>
+    </div>
+    <div class="terms-page pt-120 pb-120"><div class="container"><div class="row justify-content-center"><div class="col-lg-10">
+        <div class="terms-header"><h1>Cancellation &amp; Refund Policy</h1><p>We want your plans to stay flexible. Please read how cancellations and refunds work for MP Visit tour packages.</p></div>
+        <div class="terms-content">
+            <h2>1. Payment Schedule</h2>
+            <p>50% advance is payable at the time of booking confirmation. The balance 50% must be paid at least 15 days before the tour start date. Rooms are held for 24 hours only without payment.</p>
+            <h2>2. Cancellation Charges</h2>
+            <div class="table-responsive"><table class="table table-bordered mp-policy"><thead><tr><th>Cancellation made</th><th>Charge</th></tr></thead><tbody>
+                <tr><td>20 days or more before departure</td><td>No charges</td></tr>
+                <tr><td>Between 20 and 15 days before departure</td><td>25% of tour cost</td></tr>
+                <tr><td>Between 15 and 6 days before departure</td><td>50% of tour cost</td></tr>
+                <tr><td>Within 6 days of departure / no-show</td><td>100% of tour cost</td></tr></tbody></table></div>
+            <h2>3. Refunds</h2>
+            <p>We will try to refund the maximum amount recovered from hotels, transporters and service providers after deducting the applicable charges. Refunds are processed to the original payment method within 7-10 working days of cancellation confirmation.</p>
+            <h2>4. Amendments</h2>
+            <p>Any amendment to a confirmed booking is charged at Rs. 500 per person as communication charges, plus any difference in cost.</p>
+            <h2>5. Wildlife Safaris</h2>
+            <p>Safari permits are issued by the forest department and are non-refundable once booked. Parks remain closed on certain days and during the monsoon (July to September); in such cases we offer an alternate date or zone.</p>
+            <h2>6. Force Majeure</h2>
+            <p>We are not liable for changes caused by weather, landslides, strikes, government orders or other events beyond our control. We will assist with the best possible alternatives.</p>
+            <h2>7. Contact</h2>
+            <p>For cancellations write to <strong>info@mpvisit.in</strong> or WhatsApp <strong>+91 96696 67615</strong> quoting your Tour ID.</p>
+        </div></div></div></div></div>
+{% endblock %}

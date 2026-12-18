@@ -1,3 +1,4 @@
+import os
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
@@ -31,12 +32,26 @@ from apps.frontend.models import Gallery
 
 def gallery(request):
     gallery_qs = Gallery.objects.filter(is_active=True)
+    locations = list(
+        gallery_qs.exclude(location="").order_by("location").values_list("location", flat=True).distinct()
+    )
+    selected = request.GET.get("location", "")
+    if selected:
+        gallery_qs = gallery_qs.filter(location=selected)
 
-    paginator = Paginator(gallery_qs, 9)  # SAME UI GRID
-    page_number = request.GET.get("page")
-    page_obj = paginator.get_page(page_number)
-
-    return render(request, "frontend/pages/gallery.html", {"page_obj": page_obj})
+    paginator = Paginator(gallery_qs, 9)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    return render(
+        request,
+        "frontend/pages/gallery.html",
+        {
+            "page_obj": page_obj,
+            "locations": locations,
+            "selected_location": selected,
+            "page_range": paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1),
+            "total": paginator.count,
+        },
+    )
 
 
 from apps.frontend.models import (Feature, FeatureSection, HomeActivitySection,
@@ -48,7 +63,17 @@ def about(request):
     team_section = TeamSection.objects.filter(is_active=True).first()
     latest_blogs = Blog.objects.filter(is_published=True)[:2]
 
+    from apps.tours.models import Activity, Destination, TourPackage
+
     context = {
+        "about_destinations": [
+            d
+            for d in Destination.objects.filter(is_active=True).exclude(image="")
+            if d.image and os.path.exists(d.image.path)
+        ][:8],
+        "stat_packages": TourPackage.objects.filter(is_active=True).count(),
+        "stat_destinations": Destination.objects.filter(is_active=True).count(),
+        "stat_activities": Activity.objects.count(),
         "latest_blogs": latest_blogs,
         "feature_section": FeatureSection.objects.filter(is_active=True).first(),
         "features": Feature.objects.filter(is_active=True),
@@ -77,7 +102,6 @@ from django.shortcuts import render
 from apps.frontend.models import Destination, WhiteLabelItinerary
 
 
-@login_required(login_url="/")
 def white_label_itinerary(request):
 
     destinations = Destination.objects.filter(is_active=True)

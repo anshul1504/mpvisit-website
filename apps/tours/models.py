@@ -185,7 +185,7 @@ class TourItinerary(models.Model):
 
 class TourEnquiry(models.Model):
     package = models.ForeignKey(TourPackage, on_delete=models.CASCADE)
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
 
     name = models.CharField(max_length=100)
     email = models.EmailField()
@@ -199,7 +199,7 @@ class TourEnquiry(models.Model):
 
 
 class ItineraryDownloadLog(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
     package = models.ForeignKey(TourPackage, on_delete=models.CASCADE)
     downloaded_at = models.DateTimeField(auto_now_add=True)
     ip_address = models.GenericIPAddressField(null=True, blank=True)

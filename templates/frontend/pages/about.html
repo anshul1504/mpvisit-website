@@ -2,380 +2,129 @@
 {% load static %}
 {% block content %}
     <div class="breadcrumb-section"
-         style="background-image: linear-gradient(270deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0.3) 101.02%), url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}')">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 d-flex justify-content-center">
-                    <div class="banner-content">
-                        <h1>About Us</h1>
-                        <ul class="breadcrumb-list">
-                            <li>
-                                <a href="{% url 'frontend:home' %}">Home</a>
-                            </li>
-                            <li>About Us</li>
-                        </ul>
-                    </div>
+         style="background-image: linear-gradient(270deg, rgba(0,0,0,.35), rgba(0,0,0,.35) 101.02%), url('{% static "frontend/images/banners/gwalior.jpg" %}')">
+        <div class="container"><div class="row"><div class="col-lg-12 d-flex justify-content-center">
+            <div class="banner-content text-center"><h1>About Us</h1>
+                <ul class="breadcrumb-list"><li><a href="{% url 'frontend:home' %}">Home</a></li><li>About Us</li></ul>
+            </div></div></div></div>
+    </div>
+
+    <!-- INTRO -->
+    <section class="mp-about-intro pt-120 pb-80">
+        <div class="container"><div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="section-title"><span>{{ home_about.tag|default:"About Us" }}</span><h2>{{ home_about.heading|default:"MP Visit - Your Trusted Travel Partner" }}</h2></div>
+                <p class="mp-lead">{{ home_about.description }}</p>
+                <ul class="mp-about-points">
+                    <li><i class="bi bi-check-circle-fill"></i> Exclusive B2B rates on hotels, transport and tour packages</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Tailor-made itineraries for FIT, groups and corporate travellers</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Strong local network of hotels, drivers and guides across Madhya Pradesh</li>
+                    <li><i class="bi bi-check-circle-fill"></i> One dedicated operations team before, during and after every tour</li>
+                </ul>
+                <div class="mp-btn-row">
+                    <a href="{% url 'frontend:pages:contact' %}" class="primary-btn1">Contact Us</a>
+                    <a href="https://wa.me/919669667615" target="_blank" rel="noopener" class="primary-btn1 mp-outline">WhatsApp</a>
                 </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="mp-about-img">{% if home_about.about_image %}<img src="{{ home_about.about_image.url }}" alt="About MP Visit">{% endif %}</div>
+            </div>
+        </div></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="mp-statband">
+        <div class="container"><div class="row g-4 text-center">
+            <div class="col-6 col-md-3"><strong>{{ stat_packages }}+</strong><span>Tour Packages</span></div>
+            <div class="col-6 col-md-3"><strong>{{ stat_destinations }}+</strong><span>Destinations</span></div>
+            <div class="col-6 col-md-3"><strong>{{ stat_activities }}+</strong><span>Activities</span></div>
+            <div class="col-6 col-md-3"><strong>24x7</strong><span>Support</span></div>
+        </div></div>
+    </section>
+
+    <!-- MISSION / VISION / VALUES -->
+    <section class="pt-120 pb-80">
+        <div class="container">
+            <div class="section-title text-center mb-60"><span>What Drives Us</span><h2>Our Mission, Vision &amp; Values</h2></div>
+            <div class="row g-4">
+                <div class="col-lg-4"><div class="mp-pcard"><i class="bi bi-bullseye"></i><h5>Our Mission</h5><p>To make Madhya Pradesh effortless to sell and a joy to experience - by giving travel professionals reliable local operations, honest B2B rates and quick, personal support.</p></div></div>
+                <div class="col-lg-4"><div class="mp-pcard"><i class="bi bi-eye"></i><h5>Our Vision</h5><p>To be the most trusted destination management company for the Heart of Incredible India, known for authentic experiences and flawless execution.</p></div></div>
+                <div class="col-lg-4"><div class="mp-pcard"><i class="bi bi-heart"></i><h5>Our Values</h5><p>Transparency in pricing, accountability on the ground, respect for local culture and wildlife, and long-term partnerships over one-time sales.</p></div></div>
             </div>
         </div>
-    </div>
-    <!-- Start Home2 About section -->
-    <div class="home2-about-section pt-120 mb-120">
+    </section>
+
+    <!-- SERVICES -->
+    <section class="mp-soft-bg pt-120 pb-120">
         <div class="container">
-            <div class="row mb-90">
-                <div class="col-lg-6">
-                    <div class="about-content">
-                        <div class="section-title2 mb-30">
-                            <div class="eg-section-tag">
-                                <span>{{ home_about.tag }}</span>
-                            </div>
-                            <h2>{{ home_about.heading }}</h2>
-                            <p>{{ home_about.description }}</p>
-                        </div>
-                        <div class="row g-4 mb-50">
-                            {% for item in home_facilities %}
-                                <div class="col-md-6">
-                                    <div class="facility-card {% if forloop.counter|divisibleby:2 %}two{% endif %}">
-                                        <div class="icon">
-                                            <img src="{{ item.icon.url }}" alt="">
-                                        </div>
-                                        <div class="content">
-                                            <h6>{{ item.title|linebreaksbr }}</h6>
-                                        </div>
-                                    </div>
-                                </div>
-                            {% endfor %}
-                        </div>
-                        <div class="content-bottom-area">
-                            <a href="{% url 'frontend:pages:gallery' %}" class="primary-btn3">Find Out More</a>
-                            {% if home_about.video_url %}
-                                <a data-fancybox="popup-video"
-                                   href="{{ home_about.video_url }}"
-                                   class="video-area">
-                                    <div class="icon">
-                                        <svg class="video-circle"
-                                             xmlns="http://www.w3.org/2000/svg"
-                                             xmlns:xlink="http://www.w3.org/1999/xlink"
-                                             x="0px"
-                                             y="0px"
-                                             width="51px"
-                                             viewBox="0 0 206 206"
-                                             style="enable-background:new 0 0 206 206"
-                                             xml:space="preserve">
-                                            <circle class="circle" stroke-miterlimit="10" cx="103" cy="103" r="100"></circle>
-                                            <path class="circle-half top-half" stroke-width="4" stroke-miterlimit="10" d="M16.4,53 C44,5.2,105.2-11.2, 153,16.4s64.2,88.8, 36.6,136.6">
-                                            </path>
-                                            <path class="circle-half bottom-half" stroke-width="4" stroke-miterlimit="10" d="M189.6,153 C162,200.8,100.8,217.2, 53,189.6S-11.2,100.8, 16.4,53">
-                                            </path>
-                                        </svg>
-                                        <i class="bi bi-play"></i>
-                                    </div>
-                                    <h6>Watch Tour</h6>
-                                </a>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 d-flex align-items-center">
-                    <div class="about-img-wrap">
-                        <div class="about-img">
-                            <img src="{{ home_about.about_image.url }}" alt="">
-                        </div>
-                        <div class="experience">
-                            <h3>{{ home_about.years_experience }}</h3>
-                            <p>{{ home_about.experience_text }}</p>
-                        </div>
-                        {% if home_about.vector_image %}<img src="{{ home_about.vector_image.url }}" alt="" class="vector">{% endif %}
-                    </div>
-                </div>
-            </div>
-            <div class="activities-counter">
-                <div class="row justify-content-center g-lg-4 gy-5">
-                    {% for counter in home_counters %}
-                        <div class="col-lg-3 col-sm-6 divider d-flex justify-content-sm-center">
-                            <div class="single-activity">
-                                <div class="content">
-                                    <div class="number">
-                                        <h5 class="counter">{{ counter.value }}</h5>
-                                        <span>{{ counter.suffix }}</span>
-                                    </div>
-                                    <p>{{ counter.title }}</p>
-                                </div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>
+            <div class="section-title text-center mb-60"><span>What We Offer</span><h2>Complete DMC Services Under One Roof</h2></div>
+            <div class="row g-4"><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-map"></i><h5>Tour Packages</h5><p>Ready and fully customised itineraries across Madhya Pradesh for FIT, groups and corporates.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-building"></i><h5>Hotels &amp; Resorts</h5><p>Strong portfolio of MPT Hotels &amp; Resorts and partner properties at exclusive B2B rates.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-truck-front"></i><h5>Transport</h5><p>Dzire to Urbania - airport transfers, same-day trips and multi-day tours with experienced drivers.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-binoculars"></i><h5>Wildlife Safaris</h5><p>Kanha, Bandhavgarh, Pench, Satpura and Panna - permits, resorts and jeep safaris handled for you.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-bank"></i><h5>Heritage &amp; Spiritual</h5><p>Jyotirlinga yatras, Sanchi, Khajuraho, Orchha, Mandu and Gwalior with local expert planning.</p></div></div><div class="col-lg-4 col-md-6"><div class="mp-pcard"><i class="bi bi-file-earmark-pdf"></i><h5>White-Label Itineraries</h5><p>Branded-free PDF and Word itineraries travel agents can send under their own name.</p></div></div></div>
         </div>
-    </div>
-    <!-- End Home2 About section -->
-    <!-- Start Feature Card section -->
-    <div class="feature-card-section mb-120">
+    </section>
+
+    <!-- DESTINATIONS -->
+    {% if about_destinations %}
+    <section class="pt-120 pb-80">
         <div class="container">
-            <div class="row mb-50">
-                <div class="col-lg-12">
-                    <div class="section-title2 text-center">
-                        <div class="eg-section-tag">
-                            <span>{{ feature_section.tag }}</span>
-                        </div>
-                        <h2>{{ feature_section.heading }}</h2>
-                    </div>
+            <div class="section-title text-center mb-60"><span>Where We Operate</span><h2>Destinations We Know Best</h2></div>
+            <div class="row g-4">
+                {% for d in about_destinations %}
+                <div class="col-lg-3 col-md-4 col-6">
+                    <a href="{% url 'tours:package-grid' %}?destination={{ d.slug }}" class="mp-dest-tile"><img src="{{ d.image.url }}" alt="{{ d.name }}" loading="lazy"><span>{{ d.name }}</span></a>
                 </div>
+                {% endfor %}
             </div>
-            <div class="row gy-5 mb-80">
+            <div class="text-center mt-5"><a href="{% url 'destination:destination-list' %}" class="primary-btn1">View All Destinations</a></div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- HOW WE WORK -->
+    <section class="mp-soft-bg pt-120 pb-120">
+        <div class="container">
+            <div class="section-title text-center mb-60"><span>Simple Process</span><h2>How We Work</h2></div>
+            <div class="row g-4"><div class="col-lg-3 col-md-6"><div class="mp-step"><span>01</span><h5>Share Your Requirement</h5><p>Send dates, group size, budget and interests on WhatsApp, call or the enquiry form.</p></div></div><div class="col-lg-3 col-md-6"><div class="mp-step"><span>02</span><h5>Get a Custom Quote</h5><p>Our team prepares an itinerary with transparent B2B rates within a few hours.</p></div></div><div class="col-lg-3 col-md-6"><div class="mp-step"><span>03</span><h5>Confirm &amp; Pay</h5><p>Confirm with 50% advance. Receive vouchers, hotel and driver details in writing.</p></div></div><div class="col-lg-3 col-md-6"><div class="mp-step"><span>04</span><h5>Travel with Support</h5><p>A dedicated operations contact stays with you before, during and after the tour.</p></div></div></div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    {% if features %}
+    <section class="feature-card-section pt-120 pb-80">
+        <div class="container">
+            <div class="section-title text-center mb-60"><span>{{ feature_section.tag|default:"Why Us" }}</span><h2>{{ feature_section.heading|default:"Why Choose MP Visit" }}</h2></div>
+            <div class="row gy-4">
                 {% for item in features %}
-                    <div class="col-xl-4 col-md-6 {% if forloop.counter|divisibleby:2 %}pt-15{% endif %}">
-                        <div class="feature-card style-2 {% if item.is_secondary %}secondary{% endif %}">
-                            <div class="feature-card-icon">
-                                {% if item.icon %}<img src="{{ item.icon.url }}" alt="{{ item.title }}">{% endif %}
-                            </div>
-                            <div class="feature-card-content">
-                                <h6>{{ item.title }}</h6>
-                                <p>{{ item.description }}</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="col-xl-4 col-md-6"><div class="feature-card style-2"><div class="feature-card-icon">{% if item.icon %}<img src="{{ item.icon.url }}" alt="{{ item.title }}">{% endif %}</div><div class="feature-card-content"><h6>{{ item.title }}</h6><p>{{ item.description }}</p></div></div></div>
                 {% endfor %}
             </div>
         </div>
-    </div>
-    <!-- End Feature Card section -->
-    <!-- Start Activites section -->
-    <!-- Start Activites section -->
-    <div class="slider-and-tab-section mb-120">
-        <div class="row g-0">
-            <!-- LEFT SLIDER -->
-            <div class="col-lg-5">
-                <div class="slider-area">
-                    <div class="swiper activities-img-slider">
-                        <div class="swiper-wrapper">
-                            {% for slide in activity_sliders %}
-                                <div class="swiper-slide">
-                                    <div class="slide-img"
-                                         style="background-image: linear-gradient(180deg, rgba(16, 12, 8, 0.4) 0%, rgba(16, 12, 8, 0.4) 100%), url('{{ slide.image.url }}')">
-                                    </div>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    <div class="swiper-pagination5 pagination1"></div>
-                </div>
-            </div>
-            <!-- RIGHT CONTENT -->
-            <div class="col-lg-7">
-                <div class="tab-area">
-                    <!-- SECTION TITLE -->
-                    <div class="section-title2 text-center mb-50">
-                        <div class="eg-section-tag">
-                            <span>{{ activity_section.tag }}</span>
-                        </div>
-                        <h2>{{ activity_section.heading }}</h2>
-                    </div>
-                    <div class="tab-content-area">
-                        <div class="row g-xl-4 gy-5">
-                            <!-- TAB SIDEBAR -->
-                            <div class="col-xl-5">
-                                <div class="tab-sidebar">
-                                    <ul class="nav nav-pills" role="tablist">
-                                        {% for tab in activity_tabs %}
-                                            <li class="nav-item" role="presentation">
-                                                <div class="nav-link {% if forloop.first %}active{% endif %}"
-                                                     data-bs-toggle="pill"
-                                                     data-bs-target="#tab{{ tab.id }}"
-                                                     role="tab">
-                                                    <div class="icon">
-                                                        {% if tab.icon %}<img src="{{ tab.icon.url }}" alt="">{% endif %}
-                                                    </div>
-                                                    <h6>{{ tab.title }}</h6>
-                                                </div>
-                                            </li>
-                                        {% endfor %}
-                                    </ul>
-                                </div>
-                            </div>
-                            <!-- TAB CONTENT -->
-                            <div class="col-xl-7 d-flex justify-content-xl-start justify-content-center">
-                                <div class="tab-content">
-                                    {% for tab in activity_tabs %}
-                                        <div class="tab-pane fade {% if forloop.first %}show active{% endif %}"
-                                             id="tab{{ tab.id }}"
-                                             role="tabpanel">
-                                            <div class="tab-content-wrap">
-                                                <h2>{{ tab.content_heading }}</h2>
-                                                <p>{{ tab.description }}</p>
-                                                <ul>
-                                                    {% for point in tab.points.all %}
-                                                        <li>
-                                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                                 width="9"
-                                                                 height="9"
-                                                                 viewBox="0 0 9 9">
-                                                                <circle cx="4.5" cy="4.5" r="4.5" />
-                                                            </svg>
-                                                            {{ point.text }}
-                                                        </li>
-                                                    {% endfor %}
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    {% endfor %}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End Activites section -->
-    <!-- End Activites section -->
-    <!-- Start Home2 teams section -->
-    <!--div-- class="teams-section mb-120">
-    <div class="container">
+    </section>
+    {% endif %}
 
-        <div class="row mb-50">
-            <div class="col-lg-12">
-                <div class="section-title2 text-center">
-                    <div class="eg-section-tag">
-                        <span>{{ team_section.tag }}</span>
-                    </div>
-                    <h2>{{ team_section.heading }}</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="teams-slider-area">
-            <div class="row mb-60">
-                <div class="col-lg-12">
-                    <div class="swiper teams-card-slider">
-                        <div class="swiper-wrapper">
-
-                            {% for member in team_members %}
-                            <div class="swiper-slide">
-                                <div class="teams-card">
-
-                                    <img src="{{ member.bg_image.url }}" alt="">
-
-                                    <div class="teams-img">
-                                        <img src="{{ member.image.url }}" alt="{{ member.name }}">
-                                    </div>
-
-                                    <div class="teams-content">
-                                        <h4>{{ member.name }}</h4>
-                                        <span>{{ member.designation }}</span>
-                                    </div>
-
-                                    <ul class="social-list">
-                                        {% if member.instagram %}
-                                        <li><a href="{{ member.instagram }}"><i class="bx bxl-instagram"></i></a></li>
-                                        {% endif %}
-                                        {% if member.pinterest %}
-                                        <li><a href="{{ member.pinterest }}"><i class="bx bxl-pinterest-alt"></i></a></li>
-                                        {% endif %}
-                                        {% if member.twitter %}
-                                        <li>
-                                            <a href="{{ member.twitter }}">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-twitter-x" viewBox="0 0 16 16">
-                                                    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Z" />
-                                                </svg>
-                                            </a>
-                                        </li>
-                                        {% endif %}
-                                        {% if member.facebook %}
-                                        <li><a href="{{ member.facebook }}"><i class="bx bxl-facebook"></i></a></li>
-                                        {% endif %}
-                                    </ul>
-
-                                </div>
-                            </div>
-                            {% endfor %}
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="slide-and-view-btn-grp style-4">
-                        <div class="slider-btn-grp3">
-                            <div class="slider-btn teams-card-prev">
-                                <i class="bi bi-arrow-left"></i><span>PREV</span>
-                            </div>
-                            <div class="slider-btn teams-card-next">
-                                <span>NEXT</span><i class="bi bi-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div -->
-    <!-- End Home2 teams section -->
-    <!-- Start Home2 Blog section -->
-    <div class="home2-blog-section mb-120">
+    <!-- BLOG -->
+    {% if latest_blogs %}
+    <section class="home2-blog-section pt-120 pb-80">
         <div class="container">
-            <div class="row mb-50">
-                <div class="col-lg-12">
-                    <div class="section-title2 text-center">
-                        <div class="eg-section-tag">
-                            <span>Article</span>
-                        </div>
-                        <h2>Travel Article Enthusiast</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row g-lg-4 gy-5">
+            <div class="section-title text-center mb-60"><span>Travel Stories</span><h2>Latest From Our Blog</h2></div>
+            <div class="row g-4 justify-content-center">
                 {% for blog in latest_blogs %}
-                    <div class="col-lg-6">
-                        <div class="blog-card style-2">
-                            <div class="blog-card-img-wrap">
-                                <a href="{% url 'blog:blog-details' blog.slug %}" class="card-img">
-                                    {% if blog.image %}
-                                        <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
-                                    {% else %}
-                                        <img src="{% static 'frontend/images/home2/blog-card-img1.png' %}" alt="">
-                                    {% endif %}
-                                </a>
-                                <a href="{% url 'blog:blog-details' blog.slug %}" class="date">
-                                    <span>
-                                        <strong>{{ blog.created_at|date:"d" }}</strong>
-                                        <br>
-                                        {{ blog.created_at|date:"F" }}
-                                    </span>
-                                </a>
-                            </div>
-                            <div class="blog-card-content">
-                                <h5>
-                                    <a href="{% url 'blog:blog-details' blog.slug %}">{{ blog.title }}</a>
-                                </h5>
-                                <!-- DESC -->
-                                <p>
-                                    <a href="{% url 'blog:blog-details' blog.slug %}" style="color:black;">{{ blog.short_description|truncatewords:18 }}</a>
-                                </p>
-                                <div class="bottom-area">
-                                    <a href="{% url 'blog:blog-details' blog.slug %}">
-                                        View Post
-                                        <span>
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                 width="14"
-                                                 height="12"
-                                                 viewBox="0 0 14 12"
-                                                 fill="none">
-                                                <path d="M2.07617 8.73272L12.1899 2.89355" stroke-linecap="round" />
-                                                <path d="M10.412 7.59764L12.1908 2.89295L7.22705 2.08105" stroke-linecap="round" />
-                                            </svg>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="col-lg-5 col-md-6"><div class="mp-pcard">{% if blog.image %}<img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="mb-3" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px">{% endif %}<h5><a href="{% url 'blog:blog-details' blog.slug %}">{{ blog.title }}</a></h5></div></div>
                 {% endfor %}
             </div>
         </div>
-    </div>
-    <!-- End Home2 Blog section -->
+    </section>
+    {% endif %}
+
+    <!-- CTA -->
+    <section class="pt-80 pb-120">
+        <div class="container">
+            <div class="mp-cta-band">
+                <div><h3>Let's plan your next Madhya Pradesh journey</h3><p>Talk to our destination experts for a custom itinerary and the best B2B rates.</p></div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="https://wa.me/919669667615" target="_blank" rel="noopener" class="mp-cta-btn wa"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
+                    <a href="{% url 'frontend:pages:partner' %}" class="mp-cta-btn ghost">Become a Partner</a>
+                </div>
+            </div>
+        </div>
+    </section>
 {% endblock %}

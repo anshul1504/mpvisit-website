@@ -5,31 +5,39 @@ from .models import Vehicle, VehicleCategory
 
 
 def transport_list(request):
-
     qs = Vehicle.objects.filter(is_active=True).select_related("category")
-
-    # VEHICLE CATEGORY FILTER
-    category_slug = request.GET.get("category")
+    g = request.GET
+    category_slug = g.get("category") or ""
+    search = (g.get("search") or g.get("q") or "").strip()
+    seats = g.get("seats") or ""
     if category_slug:
         qs = qs.filter(category__slug=category_slug)
-
-    # SEARCH
-    search = request.GET.get("search")
     if search:
         qs = qs.filter(name__icontains=search)
+    if seats == "small":
+        qs = qs.filter(seating_capacity__lte=4)
+    elif seats == "medium":
+        qs = qs.filter(seating_capacity__gt=4, seating_capacity__lte=8)
+    elif seats == "large":
+        qs = qs.filter(seating_capacity__gt=8)
+    qs = qs.order_by("seating_capacity", "name")
 
     paginator = Paginator(qs, 9)
-    page_obj = paginator.get_page(request.GET.get("page"))
+    page_obj = paginator.get_page(g.get("page"))
+    params = g.copy()
+    params.pop("page", None)
 
     context = {
         "vehicles": page_obj,
         "page_obj": page_obj,
-        # dropdown ke liye (sirf wahi jo exist karta hai)
-        "categories": VehicleCategory.objects.filter(),
+        "page_range": paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1),
+        "categories": VehicleCategory.objects.filter(vehicles__is_active=True).distinct(),
         "selected_category": category_slug,
+        "selected_seats": seats,
         "search": search,
+        "query_string": params.urlencode(),
+        "total": paginator.count,
     }
-
     return render(request, "frontend/transport/transport.html", context)
 
 
@@ -61,10 +69,6 @@ def transport_enquiry(request):
     if request.method != "POST":
         return JsonResponse({"success": False}, status=400)
 
-    # 🔒 LOGIN CHECK (AJAX SAFE)
-    if not request.user.is_authenticated:
-        return JsonResponse({"success": False, "login_required": True}, status=401)
-
     vehicle_id = request.POST.get("vehicle")
     phone = request.POST.get("phone")
 
@@ -77,11 +81,11 @@ def transport_enquiry(request):
         return JsonResponse({"success": False, "error": "Invalid vehicle"})
 
     TransportEnquiry.objects.create(
-        user=request.user,
+        user=None,
         vehicle=vehicle,
         phone=phone,
         travel_date=request.POST.get("travel_date") or None,
-        message=request.POST.get("message", ""),
+        message=f"Name: {request.POST.get('name', '')}\n" + request.POST.get("message", ""),
     )
 
     return JsonResponse({"success": True})

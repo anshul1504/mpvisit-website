@@ -94,7 +94,7 @@ PKGS = [
       ("Kanha - Jabalpur", day("Dhuandhar Waterfall and boat ride through Marble Rocks at Bhedaghat","Chausath Yogini Temple","Overnight: Jabalpur")),
       ("Jabalpur - Bhimbetka - Sanchi", day("Bhimbetka Rock Shelters - 30,000-year-old cave paintings","Sanchi: Great Stupa, Ashoka Pillar and monasteries","Overnight: Sanchi")),
       ("Sanchi - Bhopal Departure", day("Drive to Bhopal; optional Upper Lake, Tribal Museum or Bharat Bhavan","Drop at Bhopal Railway Station / Airport"))]),
- dict(slug="ujjain-omkareshwar-maheshwar-mandu-indore-5n6d-circuit", title="Ujjain, Omkareshwar, Maheshwar, Mandu & Indore 5N / 6D Spiritual & Heritage Circuit", days=6, nights=5,
+ dict(slug="ujjain-omkareshwar-mandu-indore-5n6d-circuit", title="Ujjain, Omkareshwar, Maheshwar, Mandu & Indore 5N / 6D Spiritual & Heritage Circuit", days=6, nights=5,
   cover="tours/packages/ex-indore-5n6d-mandu.jpg", offer="tours/offers/flyer-ujjain-mandu-5n6d.jpg", pdf=None,
   dests=["Ujjain","Omkareshwar","Maheshwar","Mandu","Indore"], acts=["Jyotirlinga Yatra","Temple Darshan","Heritage Walks","Fort Exploration","Narmada Parikrama","Local Food Walks"],
   price=16500, offer_text="Rs. 16,500 pp with Ertiga (group of 12) | Rs. 17,800 pp with Innova Crysta | Child below 5 yrs complimentary",

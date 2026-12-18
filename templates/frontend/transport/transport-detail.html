@@ -3,7 +3,7 @@
 {% block content %}
     <!-- ================= BREADCRUMB ================= -->
     <div class="breadcrumb-section"
-         style="background-image: linear-gradient( 270deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3) 101.02% ), url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}')">
+         style="background-image: linear-gradient( 270deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3) 101.02% ), url('{% static "frontend/images/banners/satpura.jpg" %}')">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 d-flex justify-content-center">
@@ -186,9 +186,7 @@
                         <div class="booking-form-wrap">
                             <h4>Send Enquiry</h4>
                             <p>Our transport team will contact you shortly.</p>
-                            {% if request.user.is_authenticated %}
-                                <!-- ✅ LOGGED IN USER → SHOW FORM -->
-                                <form id="transportEnquiryForm">
+                                                            <form id="transportEnquiryForm">
                                     {% csrf_token %}
                                     <div class="form-inner mb-20">
                                         <label>Select Vehicle *</label>
@@ -203,6 +201,10 @@
                                         <input type="date" name="travel_date">
                                     </div>
                                     <div class="form-inner mb-20">
+                                        <label>Your Name *</label>
+                                        <input type="text" name="name" required>
+                                    </div>
+                                    <div class="form-inner mb-20">
                                         <label>Phone *</label>
                                         <input type="text" name="phone" required>
                                     </div>
@@ -215,20 +217,14 @@ Please share availability and quotation.</textarea>
                                     </div>
                                     <button type="submit" class="primary-btn1 two w-100">Submit Enquiry</button>
                                 </form>
-                            {% else %}
-                                <!-- ❌ GUEST USER → ONLY LOGIN BUTTON -->
-                                <button class="primary-btn1 two w-100"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#user-login">Login to Send Enquiry</button>
-                            {% endif %}
+                            
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    {% if request.user.is_authenticated %}
-        <script>
+    <script>
 document.getElementById("transportEnquiryForm").addEventListener("submit", function(e){
     e.preventDefault();
 
@@ -253,5 +249,4 @@ document.getElementById("transportEnquiryForm").addEventListener("submit", funct
     });
 });
         </script>
-    {% endif %}
 {% endblock %}

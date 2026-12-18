@@ -9,12 +9,6 @@ urlpatterns = [
     # FRONTEND ROOT
     path("", include(("apps.frontend.urls", "frontend"), namespace="frontend")),
     path("ckeditor/", include("ckeditor_uploader.urls")),
-    path("accounts/", include("apps.accounts.urls")),
-    path(
-        "dashboard/",
-        include(("apps.dashboard.urls", "dashboard"), namespace="dashboard"),
-    ),
-    path("agent/dashboard/", include("apps.agent_dashboard.urls")),
     path("hotels/", include(("apps.hotels.urls", "hotels"), namespace="hotels")),
     path(
         "activities/",

@@ -2,7 +2,7 @@
 {% load static %}
 {% block content %}
     <div class="breadcrumb-section"
-         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3) 101.02% ), url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}')">
+         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3) 101.02% ), url('{% static "frontend/images/banners/pachmarhi.jpg" %}')">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 d-flex justify-content-center">
@@ -182,6 +182,7 @@
                 <form id="activityEnquiryForm">
                     {% csrf_token %}
                     <input type="hidden" name="activity_id" id="activity_id">
+                    <div class="mb-3"><label class="form-label">Your Name *</label><input type="text" name="name" class="form-control" required></div>
                     <div class="modal-body">
                         <div class="form-inner mb-20">
                             <label>Phone Number</label>
@@ -216,13 +217,6 @@
     </div>
     <script>
 function openActivityEnquiry(activityId, title) {
-
-    {% if not request.user.is_authenticated %}
-        new bootstrap.Modal(
-            document.getElementById("user-login")
-        ).show();
-        return;
-    {% endif %}
 
     document.getElementById("activity_id").value = activityId;
 

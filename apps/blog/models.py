@@ -83,9 +83,10 @@ class Comment(models.Model):
         "self", null=True, blank=True, related_name="replies", on_delete=models.CASCADE
     )
 
+    name = models.CharField(max_length=100, blank=True)
     message = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     is_approved = models.BooleanField(default=True)
 
     def __str__(self):
-        return f"{self.user.email if self.user else 'Guest'} - {self.blog.title}"
+        return f"{self.user.email if self.user else (self.name or 'Guest')} - {self.blog.title}"

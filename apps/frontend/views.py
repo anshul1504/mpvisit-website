@@ -5,7 +5,7 @@ from apps.cabs.models import Vehicle, VehicleCategory
 from apps.frontend.models import (Feature, FeatureSection, HomeActivitySection,
                                   HomeDealSection, Review, TeamSection)
 from apps.hotels.models import City, Hotel
-from apps.tours.models import Destination, TourPackage
+from apps.tours.models import Activity, Destination, TourPackage
 
 
 def home(request):
@@ -81,6 +81,9 @@ def home(request):
             .select_related("category")
             .order_by("-created_at")[:6]
         ),
+        "stat_packages": TourPackage.objects.filter(is_active=True).count(),
+        "stat_destinations": Destination.objects.filter(is_active=True).count(),
+        "stat_activities": Activity.objects.count(),
         "destinations": destinations,
         "destination_packages": destination_packages,
     }
@@ -108,3 +111,64 @@ def newsletter_subscribe(request):
             messages.error(request, "Please enter a valid email.")
 
     return redirect(request.META.get("HTTP_REFERER", "/"))
+
+
+def search(request):
+    """Site-wide search across packages, destinations, hotels, activities and blog."""
+    from django.db.models import Q
+    from django.shortcuts import render
+
+    from apps.activities.models import Activity as SiteActivity
+    from apps.blog.models import Blog
+    from apps.hotels.models import Hotel
+    from apps.tours.models import Destination, TourPackage
+
+    q = (request.GET.get("q") or "").strip()[:80]
+    ctx = {"q": q, "packages": [], "destinations": [], "hotels": [], "activities": [], "blogs": []}
+    if len(q) >= 2:
+        ctx["packages"] = (
+            TourPackage.objects.filter(is_active=True)
+            .filter(Q(title__icontains=q) | Q(destinations__name__icontains=q) | Q(tour_id__icontains=q))
+            .distinct()[:12]
+        )
+        ctx["destinations"] = Destination.objects.filter(is_active=True, name__icontains=q)[:8]
+        ctx["hotels"] = Hotel.objects.filter(is_active=True).filter(
+            Q(name__icontains=q) | Q(city__name__icontains=q)
+        )[:8]
+        ctx["activities"] = SiteActivity.objects.filter(is_active=True).filter(
+            Q(title__icontains=q) | Q(locations__name__icontains=q) | Q(short_description__icontains=q)
+        ).distinct()[:8]
+        ctx["blogs"] = Blog.objects.filter(is_published=True).filter(
+            Q(title__icontains=q) | Q(short_description__icontains=q)
+        )[:8]
+    ctx["total"] = sum(len(ctx[k]) for k in ("packages", "destinations", "hotels", "activities", "blogs"))
+    return render(request, "frontend/search.html", ctx)
+
+
+def search_suggest(request):
+    """Lightweight JSON autocomplete for the header search box."""
+    from django.db.models import Q
+    from django.http import JsonResponse
+    from django.urls import reverse
+
+    from apps.activities.models import Activity as SiteActivity
+    from apps.blog.models import Blog
+    from apps.hotels.models import Hotel
+    from apps.tours.models import Destination, TourPackage
+
+    q = (request.GET.get("q") or "").strip()[:60]
+    out = []
+    if len(q) >= 2:
+        for d in Destination.objects.filter(is_active=True, name__icontains=q)[:4]:
+            out.append({"t": d.name, "k": "Destination", "u": reverse("tours:destination-detail", args=[d.slug])})
+        for p in TourPackage.objects.filter(is_active=True).filter(
+            Q(title__icontains=q) | Q(destinations__name__icontains=q)
+        ).distinct()[:5]:
+            out.append({"t": p.title, "k": "Tour", "u": reverse("tours:package-detail", args=[p.slug])})
+        for h in Hotel.objects.filter(is_active=True, name__icontains=q)[:3]:
+            out.append({"t": h.name, "k": "Hotel", "u": reverse("hotels:detail", args=[h.slug])})
+        for a in SiteActivity.objects.filter(is_active=True, title__icontains=q)[:3]:
+            out.append({"t": a.title, "k": "Activity", "u": reverse("activities:detail", args=[a.slug])})
+        for b in Blog.objects.filter(is_published=True, title__icontains=q)[:3]:
+            out.append({"t": b.title, "k": "Blog", "u": reverse("blog:blog-details", args=[b.slug])})
+    return JsonResponse({"results": out})

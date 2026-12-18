@@ -60,7 +60,7 @@ from django.conf import settings
 
 
 class ActivityEnquiry(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
     activity = models.ForeignKey(
         Activity, on_delete=models.CASCADE, related_name="enquiries"
     )

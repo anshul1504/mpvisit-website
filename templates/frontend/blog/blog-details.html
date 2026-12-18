@@ -2,7 +2,7 @@
 {% load static %}
 {% block content %}
     <div class="breadcrumb-section"
-         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45) 101.02% ), {% if blog.image %} url('{{ blog.image.url }}') {% else %} url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}') {% endif %};
+         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45) 101.02% ), {% if blog.image %} url('{{ blog.image.url }}') {% else %} url('{% static "frontend/images/banners/mandu.jpg" %}') {% endif %};
                 background-size: cover;
                 background-position: center;
                 background-repeat: no-repeat">
@@ -73,7 +73,7 @@
                         </ul>
                     </div>
                     <!-- SHORT DESCRIPTION -->
-                    {% if blog.short_description %}<p class="first-para">{{ blog.short_description|linebreaks }}</p>{% endif %}
+                    {% if blog.short_description %}<div class="first-para">{{ blog.short_description|linebreaksbr }}</div>{% endif %}
                     <br>
                     <div class="blog-content">{{ blog.content|safe }}</div>
                     <blockquote>
@@ -202,7 +202,9 @@
                                                     <div class="comment-content">
                                                         <div class="author-name-deg">
                                                             <h6>
-                                                                {% if comment.user %}
+                                                                {% if comment.name %}
+                                                                    {{ comment.name }}
+                                                                {% elif comment.user %}
                                                                     {{ comment.user.get_full_name|default:comment.user.email }}
                                                                 {% else %}
                                                                     Anonymous
@@ -231,7 +233,9 @@
                                                                     <div class="comment-content">
                                                                         <div class="author-name-deg">
                                                                             <h6>
-                                                                                {% if reply.user %}
+                                                                                {% if reply.name %}
+                                                                                    {{ reply.name }}
+                                                                                {% elif reply.user %}
                                                                                     {{ reply.user.get_full_name|default:reply.user.email }}
                                                                                 {% else %}
                                                                                     Anonymous
@@ -264,9 +268,9 @@
                                     {% endfor %}
                                 </ul>
                                 <!-- COMMENT FORM -->
-                                {% if request.user.is_authenticated %}
-                                    <form method="post">
+                                <form method="post">
                                         {% csrf_token %}
+                                        <div class="form-inner mb-20"><label>Your Name :</label><input type="text" name="name" placeholder="Your name" required></div>
                                         <div class="form-inner mb-50">
                                             <label>Your Message :</label>
                                             <textarea name="message" required></textarea>
@@ -276,16 +280,6 @@
                                             <span></span>
                                         </button>
                                     </form>
-                                {% else %}
-                                    <div class="alert alert-warning mt-50">
-                                        Please
-                                        <button type="button"
-                                                class="btn btn-link p-0"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#user-login">login</button>
-                                        to post a comment.
-                                    </div>
-                                {% endif %}
                             </div>
                         </div>
                     </div>
