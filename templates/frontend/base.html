@@ -298,7 +298,7 @@
                     <h5>We Are Here</h5>
                 </div>
                 <p>{{ website.footer_text }}</p>
-                <img class="barcode-img" src="{{ website.barcode.url }}" alt="">
+                {% if website.barcode %}<img class="barcode-img" src="{{ website.barcode.url }}" alt="">{% endif %}
             </div>
         </div>
     </div>

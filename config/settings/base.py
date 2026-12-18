@@ -226,38 +226,122 @@ JAZZMIN_SETTINGS = {
     # ---- Branding ----
     "site_title": "MP Visit Admin",
     "site_header": "MP Visit",
-    "site_brand": "MP Visit Dashboard",
-
-    # ---- Logo (optional, agar static me logo ho) ----
-    # "site_logo": "frontend/img/logo.png",
-    # "login_logo": "frontend/img/logo.png",
-
-    # ---- Welcome text ----
-    "welcome_sign": "Welcome to MP Visit Administration",
+    "site_brand": "MP Visit",
+    "copyright": "MP Visit Tours & Travels",
+    "welcome_sign": "Welcome back to MP Visit Control Center",
+    "search_model": ["tours.TourPackage", "hotels.Hotel", "accounts.User"],
+    "user_avatar": None,
 
     # ---- Top Menu ----
     "topmenu_links": [
-        {"name": "Website", "url": "/", "new_window": True},
-        {"model": "auth.User"},
+        {"name": "Dashboard", "url": "admin:index", "permissions": ["auth.view_user"]},
+        {"name": "View Website", "url": "/", "new_window": True},
+        {"name": "Tour Enquiries", "model": "tours.TourEnquiry"},
+        {"name": "Contact Enquiries", "model": "frontend.ContactEnquiry"},
+        {"model": "accounts.User"},
+    ],
+    "usermenu_links": [
+        {"name": "Visit Website", "url": "/", "new_window": True, "icon": "fas fa-globe"},
     ],
 
-    # ---- Sidebar ----
+    # ---- Sidebar / Menu ----
     "show_sidebar": True,
-    "navigation_expanded": True,
+    "navigation_expanded": False,
+    "order_with_respect_to": [
+        "tours", "hotels", "cabs", "activities", "blog", "frontend", "accounts", "auth",
+    ],
+    "hide_apps": [],
+    "icons": {
+        "auth": "fas fa-shield-alt",
+        "auth.Group": "fas fa-users-cog",
+        "accounts": "fas fa-user-circle",
+        "accounts.User": "fas fa-user",
+        "accounts.EmailOTP": "fas fa-key",
+        "tours": "fas fa-route",
+        "tours.Destination": "fas fa-map-marked-alt",
+        "tours.DestinationGallery": "fas fa-images",
+        "tours.Activity": "fas fa-hiking",
+        "tours.TourPackage": "fas fa-suitcase-rolling",
+        "tours.TourImage": "fas fa-image",
+        "tours.TourItinerary": "fas fa-list-ol",
+        "tours.TourEnquiry": "fas fa-envelope-open-text",
+        "tours.ItineraryDownloadLog": "fas fa-download",
+        "hotels": "fas fa-hotel",
+        "hotels.Hotel": "fas fa-building",
+        "hotels.City": "fas fa-city",
+        "hotels.HotelFacility": "fas fa-concierge-bell",
+        "hotels.HotelAmenity": "fas fa-wifi",
+        "hotels.HotelImage": "fas fa-image",
+        "hotels.HotelSuite": "fas fa-bed",
+        "hotels.HotelInquiry": "fas fa-envelope",
+        "cabs": "fas fa-taxi",
+        "cabs.VehicleCategory": "fas fa-th-large",
+        "cabs.Vehicle": "fas fa-car-side",
+        "cabs.VehicleImage": "fas fa-image",
+        "cabs.TransportEnquiry": "fas fa-envelope",
+        "activities": "fas fa-parachute-box",
+        "activities.ActivityLocation": "fas fa-map-pin",
+        "activities.ActivityCategory": "fas fa-tags",
+        "activities.Activity": "fas fa-hiking",
+        "activities.ActivityEnquiry": "fas fa-envelope",
+        "blog": "fas fa-blog",
+        "blog.Blog": "fas fa-newspaper",
+        "blog.Category": "fas fa-folder",
+        "blog.Tag": "fas fa-hashtag",
+        "blog.Comment": "fas fa-comments",
+        "frontend": "fas fa-desktop",
+        "frontend.WebsiteInfo": "fas fa-cog",
+        "frontend.NewsletterSubscriber": "fas fa-paper-plane",
+        "frontend.ContactEnquiry": "fas fa-inbox",
+        "frontend.Gallery": "fas fa-photo-video",
+        "frontend.Review": "fas fa-star",
+        "frontend.TeamMember": "fas fa-user-friends",
+        "frontend.TermsAndConditions": "fas fa-file-contract",
+        "frontend.WhiteLabelItinerary": "fas fa-file-pdf",
+    },
+    "default_icon_parents": "fas fa-folder-open",
+    "default_icon_children": "fas fa-circle",
 
     # ---- UI Behaviour ----
     "related_modal_active": True,
     "show_ui_builder": False,
-
-    # ---- Form layout ----
+    "custom_css": "admin/css/mpvisit_admin.css",
     "changeform_format": "horizontal_tabs",
+    "changeform_format_overrides": {
+        "auth.user": "collapsible",
+        "auth.group": "vertical_tabs",
+    },
 }
 
 JAZZMIN_UI_TWEAKS = {
-    "theme": "flatly",              # clean & light
-    
-    "navbar": "navbar-dark",
-    "sidebar": "sidebar-dark-primary",
-    "accent": "accent-primary",
+    "navbar_small_text": False,
+    "footer_small_text": False,
+    "body_small_text": False,
+    "brand_small_text": False,
+    "brand_colour": "navbar-indigo",
+    "accent": "accent-indigo",
+    "navbar": "navbar-white navbar-light",
+    "no_navbar_border": True,
+    "navbar_fixed": True,
+    "layout_boxed": False,
+    "footer_fixed": False,
+    "sidebar": "sidebar-dark-indigo",
+    "sidebar_nav_small_text": False,
+    "sidebar_disable_expand": False,
+    "sidebar_nav_child_indent": True,
+    "sidebar_nav_compact_style": False,
+    "sidebar_nav_legacy_style": False,
+    "sidebar_nav_flat_style": False,
+    "theme": "default",
+    "dark_mode_theme": None,
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-outline-secondary",
+        "info": "btn-info",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success",
+    },
 }
 
+X_FRAME_OPTIONS = "SAMEORIGIN"
