@@ -199,7 +199,7 @@
                             <a href="{% url 'blog:blog-grid' %}">Blog</a>
                         </li>
                         <li>
-                            <a href="{% url 'frontend:pages:gallery' %}"">Gallery</a></li>  <li> <a href="{% url 'frontend:pages:contact' %}" class="drop-down">Contact</a> </li>  </ul> <div class="topbar-right d-lg-none d-block">
+                            <a href="{% url 'frontend:pages:gallery' %}" class="drop-down">Gallery</a></li>  <li> <a href="{% url 'frontend:pages:contact' %}" class="drop-down">Contact</a> </li>  </ul> <div class="topbar-right d-lg-none d-block">
                                 {% if not request.user.is_authenticated %}
                                     <button type="button"
                                             class="modal-btn header-cart-btn"
