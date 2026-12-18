@@ -79,6 +79,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.gzip.GZipMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -122,6 +123,7 @@ DATABASES = {
         'PASSWORD': os.environ.get('DB_PASSWORD', ''),
         'HOST': os.environ.get('DB_HOST', 'localhost'),
         'PORT': os.environ.get('DB_PORT', '3306'),
+        'CONN_MAX_AGE': 60,
     }
 }
 
@@ -231,6 +233,10 @@ JAZZMIN_SETTINGS = {
     "welcome_sign": "Welcome back to MP Visit Control Center",
     "search_model": ["tours.TourPackage", "hotels.Hotel", "accounts.User"],
     "user_avatar": None,
+    "site_logo": "admin/mpvisit-logo.png",
+    "login_logo": "admin/mpvisit-logo.png",
+    "site_logo_classes": "img-fluid",
+    "login_logo_dark": None,
 
     # ---- Top Menu ----
     "topmenu_links": [

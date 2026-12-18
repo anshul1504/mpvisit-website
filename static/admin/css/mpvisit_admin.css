@@ -63,3 +63,5 @@ body, .content-wrapper { font-family: "Inter", system-ui, sans-serif; color: var
 .login-page { background: linear-gradient(135deg, #1e1b4b, #4c1d95 55%, #7c3aed) !important; }
 .login-box .card { border-radius: 18px !important; box-shadow: 0 20px 60px rgba(0,0,0,.35) !important; }
 .main-footer { background: transparent; border: 0; color: var(--mp-muted); }
+.login-logo img, .brand-image { max-height: 70px; width: auto !important; border-radius: 0 !important; background: #fff; padding: 6px 10px; border-radius: 12px !important; }
+.brand-link .brand-image { max-height: 38px; }
