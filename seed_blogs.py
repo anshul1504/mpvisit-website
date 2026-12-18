@@ -125,7 +125,7 @@ for title,cat,short_t,short,img,tags,body in POSTS:
     if Blog.objects.filter(title=title).exists(): continue
     c,_=Category.objects.get_or_create(name=cat)
     b=Blog(title=title,short_description=short,content=''.join(body),category=c,is_published=True)
-    slug=__import__('django.utils.text',fromlist=['slugify']).slugify(title)[:60].strip('-')
+    slug=__import__('django.utils.text',fromlist=['slugify']).slugify(title)[:50].rsplit('-',1)[0]
     b.slug=slug
     fn=f'blog/{slug}.jpg'
     os.makedirs('media/blog',exist_ok=True)
