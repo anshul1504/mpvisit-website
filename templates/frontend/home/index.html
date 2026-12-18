@@ -437,20 +437,8 @@
         </div>
 
         <div class="row g-4">
-            {% for destination in destinations %}
-                {% if forloop.counter0 == 0 %}
-                    <div class="col-lg-3 col-sm-6">
-                {% elif forloop.counter0 == 1 %}
-                    <div class="col-lg-5 col-sm-6">
-                {% elif forloop.counter0 == 2 %}
-                    <div class="col-lg-4 col-sm-6">
-                {% elif forloop.counter0 == 3 %}
-                    <div class="col-lg-5 col-sm-6">
-                {% elif forloop.counter0 == 4 %}
-                    <div class="col-lg-3 col-sm-6">
-                {% else %}
-                    <div class="col-lg-4 col-sm-6">
-                {% endif %}
+            {% for destination in destinations %}{% if destination.image %}
+                <div class="col-lg-4 col-sm-6">
 
                     <div class="destination-card">
 
@@ -478,7 +466,7 @@
                         </div>
 
                     </div>
-                </div>
+                </div>{% endif %}
             {% endfor %}
 
             <!-- 🔥 STATIC BANNER (UNCHANGED) -->
@@ -486,9 +474,9 @@
                 <div class="destination-banner">
                     <div class="destination-banner-content">
                         <div class="batch">
-                            <span>Get 10% Off</span>
+                            <span>Plan Your Trip</span>
                         </div>
-                        <h2>Of Our All Destination</h2>
+                        <h2>Explore All Destinations</h2>
                         <a href="{% url 'tours:destination-list' %}" class="primary-btn1">
                             View All Destination
                         </a>
@@ -575,7 +563,7 @@
                                                                     <div class="price-area">
                                                                         <h6>Starting From:</h6>
                                                                         <span>
-                                                                            ₹{{ package.price }}
+                                                                            ₹{{ package.price|floatformat:0 }}
                                                                             {% if package.compare_price %}<del>₹{{ package.compare_price }}</del>{% endif %}
                                                                         </span>
                                                                         <p>TAXES INCL/PERS</p>
@@ -694,7 +682,7 @@
                                                     </div>
                                                 </div>
                                             {% empty %}
-                                                <p class="text-center">No hotels found.</p>
+                                                <div class="mp-empty"><i class="bi bi-compass"></i><h5>No hotels listed right now</h5><p>New options are being added. Share your requirements and our team will arrange a customised quote.</p><a class="primary-btn1" href="https://wa.me/919669667615?text=Hi%20MP%20Visit%2C%20I%20need%20help%20with%20a%20hotel%20booking" target="_blank">Ask on WhatsApp</a> <a class="primary-btn1 mp-outline" href="/pages/contact/">Contact Us</a></div>
                                             {% endfor %}
                                         </div>
                                     </div>
@@ -1009,7 +997,7 @@
                                                                                         <div class="price-area">
                                                                                             <h6>Starting Form:</h6>
                                                                                             <span>
-                                                                                                ₹{{ package.price }}
+                                                                                                ₹{{ package.price|floatformat:0 }}
                                                                                                 {% if package.compare_price %}<del>₹{{ package.compare_price }}</del>{% endif %}
                                                                                             </span>
                                                                                             <p>TAXES INCL/PERS</p>
@@ -1077,7 +1065,7 @@
                             </div>
                         </div>
                         <!-- End package Card tab section -->
-                        {% if deal_section %}
+                        {% if deal_section and deal_section.deals.all %}
                             <div class="banner2-section pt-120 mb-120">
                                 <div class="container">
                                     <div class="row">
@@ -1173,7 +1161,8 @@
                                 </div>
                             </div>
                         {% endif %}
-                        <!-- Start Testimonial section -->
+                        {% if reviews %}
+<!-- Start Testimonial section -->
                         <div class="testimonial-section">
                             <div class="container">
                                 <div class="row">
@@ -1271,7 +1260,9 @@
                             </div>
                         </div>
                         <!-- End Testimonial section -->
-                        <!-- Start blog section -->
+{% endif %}
+                        {% if blog_main or blog_list %}
+<!-- Start blog section -->
                         <div class="blog-section pt-120 mb-120">
                             <img src="{% static 'frontend/images/home1/section-vector1.png' %}"
                                  alt=""
@@ -1440,6 +1431,7 @@
                             </div>
                         </div>
                         <!-- End blog section -->
+{% endif %}
                         <script>
     function setTourDestination(v,n){tour_destination.value=v;tourDestinationText.value=n;}
     function setTourActivity(v,n){tour_activity.value=v;tourTypeText.value=n;}

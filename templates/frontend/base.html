@@ -37,6 +37,7 @@
         <link href="{% static 'frontend/css/nice-select.css' %}" rel="stylesheet">
         <!--  Style CSS  -->
         <link rel="stylesheet" href="{% static 'frontend/css/style.css' %}">
+        <link rel="stylesheet" href="{% static 'frontend/css/mpvisit-fixes.css' %}">
         <!-- Title -->
         <title>{{ website.meta_title|default:website.site_title }}</title>
         <meta name="description" content="{{ website.meta_description }}">
@@ -549,5 +550,6 @@ function verifyOTP() {
     });
 }
 </script>
+<a class="mp-wa-float" href="https://wa.me/919669667615?text=Hi%20MP%20Visit" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
 </body>
 </html>

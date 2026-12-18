@@ -123,7 +123,7 @@
                                                     <div class="price-area">
                                                         <h6>Starting From:</h6>
                                                         <span>
-                                                            ₹{{ package.price }}
+                                                            ₹{{ package.price|floatformat:0 }}
                                                             {% if package.compare_price %}<del>₹{{ package.compare_price }}</del>{% endif %}
                                                         </span>
                                                         <p>TAXES INCL/PERS</p>

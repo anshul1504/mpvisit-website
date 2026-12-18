@@ -101,13 +101,13 @@
                     <h2>{{ package.title }}</h2>
                     {% if package.price_type == "fixed" and package.show_price %}
                         <div class="tour-price">
-                            <h3>₹{{ package.price }}</h3>
+                            <h3>₹{{ package.price|floatformat:0 }}</h3>
                             <span>per person</span>
                             {% if package.compare_price %}<del>₹{{ package.compare_price }}</del>{% endif %}
                         </div>
                     {% elif package.price_type == "on_request" %}
                         <div class="tour-price">
-                            <a href="https://wa.me/{{ package.whatsapp_number|default:'919999999999' }}?text= Tour%20Enquiry%20-%20MP%20Visit%0A ---------------------------%0A Tour%20ID:%20{{ package.tour_id }}%0A Tour:%20{{ package.title }}%0A Destination:%20{% for d in package.destinations.all %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}%0A Duration:%20{{ package.days }}D%20/%20{{ package.nights }}N%0A Price:%20{% if package.price %}₹{{ package.price }}{% else %}On%20Request{% endif %}%0A %0A Please%20share%20complete%20details."
+                            <a href="https://wa.me/{{ package.whatsapp_number|default:'919999999999' }}?text= Tour%20Enquiry%20-%20MP%20Visit%0A ---------------------------%0A Tour%20ID:%20{{ package.tour_id }}%0A Tour:%20{{ package.title }}%0A Destination:%20{% for d in package.destinations.all %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}%0A Duration:%20{{ package.days }}D%20/%20{{ package.nights }}N%0A Price:%20{% if package.price %}₹{{ package.price|floatformat:0 }}{% else %}On%20Request{% endif %}%0A %0A Please%20share%20complete%20details."
                                target="_blank"
                                class="primary-btn2">Get Price on WhatsApp</a>
                         </div>
@@ -245,7 +245,14 @@
                             </form>
                         {% endif %}
                     </div>
-                    {% if package.offer_text or package.offer_image %}
+                    {% if package.offer_text and not package.offer_image %}
+                        <div class="mp-offer-box">
+                            <h5>🎁 Special Offer</h5>
+                            <p>{{ package.offer_text }}</p>
+                            <a href="https://wa.me/{{ package.whatsapp_number|default:'919669667615' }}?text=Hi%20MP%20Visit%2C%20I%20am%20interested%20in%20{{ package.title|urlencode }}%20({{ package.tour_id }})" target="_blank" class="primary-btn1">Book on WhatsApp</a>
+                        </div>
+                    {% endif %}
+                    {% if package.offer_image %}
                         <!-- 🎁 OFFER CARD -->
                         <div class="banner2-card offer-card">
                             {% if package.offer_image %}<img src="{{ package.offer_image.url }}" alt="Tour Offer">{% endif %}
@@ -253,7 +260,7 @@
                                 <div class="banner2-content text-center">
                                     <h5 class="text-white mb-10">{{ package.offer_text }}</h5>
                                     {% if package.price_type == "on_request" %}
-                                        <a href="https://wa.me/{{ package.whatsapp_number|default:'919999999999' }}?text= Tour%20Enquiry%20-%20MP%20Visit%0A ---------------------------%0A Tour%20ID:%20{{ package.tour_id }}%0A Tour:%20{{ package.title }}%0A Destination:%20{% for d in package.destinations.all %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}%0A Duration:%20{{ package.days }}D%20/%20{{ package.nights }}N%0A Price:%20{% if package.price %}₹{{ package.price }}{% else %}On%20Request{% endif %}%0A %0A Please%20share%20complete%20details."
+                                        <a href="https://wa.me/{{ package.whatsapp_number|default:'919999999999' }}?text= Tour%20Enquiry%20-%20MP%20Visit%0A ---------------------------%0A Tour%20ID:%20{{ package.tour_id }}%0A Tour:%20{{ package.title }}%0A Destination:%20{% for d in package.destinations.all %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}%0A Duration:%20{{ package.days }}D%20/%20{{ package.nights }}N%0A Price:%20{% if package.price %}₹{{ package.price|floatformat:0 }}{% else %}On%20Request{% endif %}%0A %0A Please%20share%20complete%20details."
                                            target="_blank"
                                            class="primary-btn2 mt-10">Get Offer on WhatsApp</a>
                                     {% endif %}
