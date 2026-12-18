@@ -1,0 +1,257 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+    <!-- ================= BREADCRUMB ================= -->
+    <div class="breadcrumb-section"
+         style="background-image: linear-gradient( 270deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3) 101.02% ), url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}')">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 d-flex justify-content-center">
+                    <div class="banner-content text-center">
+                        <h1>{{ vehicle.name }}</h1>
+                        <ul class="breadcrumb-list">
+                            <li>
+                                <a href="{% url 'frontend:home' %}">Home</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'transport:list' %}">Transport</a>
+                            </li>
+                            <li>{{ vehicle.name }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ================= TRANSPORT DETAILS ================= -->
+    <div class="transport-details-section pt-120 mb-120">
+        <div class="container">
+            <div class="row g-lg-4 gy-5">
+                <!-- ================= LEFT CONTENT ================= -->
+                <div class="col-lg-8">
+                    <!-- ===== IMAGE SLIDER ===== -->
+                    <div class="transport-image-area mb-50">
+                        <div class="transport-img">
+                            <!-- ARROWS -->
+                            <div class="slider-btn-group">
+                                <div class="product-stand-prev swiper-arrow">
+                                    <i class="bi bi-chevron-left"></i>
+                                </div>
+                                <div class="product-stand-next swiper-arrow">
+                                    <i class="bi bi-chevron-right"></i>
+                                </div>
+                            </div>
+                            <div class="swiper product-img-slider">
+                                <div class="swiper-wrapper">
+                                    {% if vehicle.images.count %}
+                                        {% for img in vehicle.images.all %}
+                                            <div class="swiper-slide">
+                                                <img src="{{ img.image.url }}" alt="{{ vehicle.name }}">
+                                            </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        <div class="swiper-slide">
+                                            <img src="{{ vehicle.cover_image.url }}" alt="{{ vehicle.name }}">
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ===== TITLE + WHATSAPP ===== -->
+                    <div class="d-flex justify-content-between align-items-center mb-25">
+                        <h3 class="mb-0">{{ vehicle.name }}</h3>
+                        <a href="https://wa.me/{{ vehicle.whatsapp_number|default:'919999999999' }}?text= Hello%20Team,%0A Vehicle:%20{{ vehicle.name }}%0A Type:%20{{ vehicle.category.name }}%0A Capacity:%20{{ vehicle.seating_capacity }}%20Seater%0A Fuel:%20{{ vehicle.get_fuel_policy_display }}%0A %0APlease%20share%20availability%20and%20charges."
+                           target="_blank"
+                           class="primary-btn2 text-center">
+                            <i class="bx bxl-whatsapp"></i>
+                            Enquire on WhatsApp
+                        </a>
+                    </div>
+                    <!-- ===== QUICK META ===== -->
+                    <ul class="fetures mb-30">
+                        <li>
+                            <i class="bi bi-truck"></i> {{ vehicle.category.name }}
+                        </li>
+                        <li>
+                            <i class="bi bi-people-fill"></i> {{ vehicle.seating_capacity }} Seater
+                        </li>
+                        <li>
+                            <i class="bi bi-snow"></i> {{ vehicle.ac_type }}
+                        </li>
+                        {% if vehicle.driver_included %}
+                            <li>
+                                <i class="bi bi-person-badge"></i> Driver Included
+                            </li>
+                        {% endif %}
+                        {% if vehicle.pet_friendly %}
+                            <li>
+                                <i class="bi bi-heart"></i> Pet Friendly
+                            </li>
+                        {% endif %}
+                    </ul>
+                    <!-- ================= PRICING RULES ================= -->
+                    <h4>Pricing Rules</h4>
+                    <ul class="fetures mb-30">
+                        {% if vehicle.show_price %}
+                            {% if vehicle.price_per_km %}
+                                <li>
+                                    <i class="bi bi-speedometer2"></i> ₹ {{ vehicle.price_per_km }} / KM
+                                </li>
+                            {% endif %}
+                            {% if vehicle.price_per_day %}
+                                <li>
+                                    <i class="bi bi-calendar-day"></i> ₹ {{ vehicle.price_per_day }} / Day
+                                </li>
+                            {% endif %}
+                        {% else %}
+                            <li>
+                                <i class="bi bi-currency-rupee"></i> Price on Enquiry
+                            </li>
+                        {% endif %}
+                        {% if vehicle.minimum_km_per_day %}
+                            <li>
+                                <i class="bi bi-geo-alt"></i> Minimum {{ vehicle.minimum_km_per_day }} KM / Day
+                            </li>
+                        {% endif %}
+                        {% if vehicle.extra_km_charge %}
+                            <li>
+                                <i class="bi bi-plus-circle"></i> Extra KM ₹ {{ vehicle.extra_km_charge }}
+                            </li>
+                        {% endif %}
+                        {% if vehicle.extra_hour_charge %}
+                            <li>
+                                <i class="bi bi-clock"></i> Extra Hour ₹ {{ vehicle.extra_hour_charge }}
+                            </li>
+                        {% endif %}
+                        {% if vehicle.night_charge_applicable %}
+                            <li>
+                                <i class="bi bi-moon-stars"></i> Night Charges Applicable
+                            </li>
+                        {% endif %}
+                    </ul>
+                    <!-- ================= OPERATIONAL RULES ================= -->
+                    <h4>Operational Rules</h4>
+                    <ul class="fetures mb-30">
+                        <li>
+                            <i class="bi bi-droplet-fill"></i> {{ vehicle.get_fuel_policy_display }}
+                        </li>
+                        {% if vehicle.toll_included %}
+                            <li>
+                                <i class="bi bi-signpost"></i> Toll Included
+                            </li>
+                        {% endif %}
+                        {% if vehicle.parking_included %}
+                            <li>
+                                <i class="bi bi-signpost-2-fill"></i> Parking Included
+                            </li>
+                        {% endif %}
+                    </ul>
+                    <!-- ================= SUITABLE FOR ================= -->
+                    {% if vehicle.suitable_for %}
+                        <h4>Suitable For</h4>
+                        <ul class="fetures mb-30">
+                            <li>
+                                <i class="bi bi-briefcase"></i> {{ vehicle.suitable_for }}
+                            </li>
+                        </ul>
+                    {% endif %}
+                    <!-- ================= CONTENT ================= -->
+                    {% if vehicle.short_description %}
+                        <div class="mb-30" style="text-align: justify;">{{ vehicle.short_description|safe }}</div>
+                    {% endif %}
+                    {% if vehicle.description %}
+                        <div class="mb-40" style="text-align: justify;">{{ vehicle.description|safe }}</div>
+                    {% endif %}
+                    {% if vehicle.inclusions %}
+                        <h4>Inclusions</h4>
+                        <div class="mb-30">{{ vehicle.inclusions|safe }}</div>
+                    {% endif %}
+                    {% if vehicle.exclusions %}
+                        <h4>Exclusions</h4>
+                        <div class="mb-30">{{ vehicle.exclusions|safe }}</div>
+                    {% endif %}
+                    {% if vehicle.terms_conditions %}
+                        <h4>Terms & Conditions</h4>
+                        <div class="mb-30">{{ vehicle.terms_conditions|safe }}</div>
+                    {% endif %}
+                    {% if vehicle.cancellation_policy %}
+                        <h4>Cancellation Policy</h4>
+                        <div class="mb-40">{{ vehicle.cancellation_policy|safe }}</div>
+                    {% endif %}
+                </div>
+                <!-- ================= SIDEBAR ================= -->
+                <div class="col-lg-4">
+                    <div class="transport-sidebar">
+                        <div class="booking-form-wrap">
+                            <h4>Send Enquiry</h4>
+                            <p>Our transport team will contact you shortly.</p>
+                            {% if request.user.is_authenticated %}
+                                <!-- ✅ LOGGED IN USER → SHOW FORM -->
+                                <form id="transportEnquiryForm">
+                                    {% csrf_token %}
+                                    <div class="form-inner mb-20">
+                                        <label>Select Vehicle *</label>
+                                        <select name="vehicle" required>
+                                            {% for v in vehicles %}
+                                                <option value="{{ v.id }}" {% if v.id == vehicle.id %}selected{% endif %}>{{ v.name }} ({{ v.category.name }})</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="form-inner mb-20">
+                                        <label>Travel Date</label>
+                                        <input type="date" name="travel_date">
+                                    </div>
+                                    <div class="form-inner mb-20">
+                                        <label>Phone *</label>
+                                        <input type="text" name="phone" required>
+                                    </div>
+                                    <div class="form-inner mb-30">
+                                        <label>Message</label>
+                                        <textarea name="message">Hello Team,
+I am interested in {{ vehicle.name }}.
+
+Please share availability and quotation.</textarea>
+                                    </div>
+                                    <button type="submit" class="primary-btn1 two w-100">Submit Enquiry</button>
+                                </form>
+                            {% else %}
+                                <!-- ❌ GUEST USER → ONLY LOGIN BUTTON -->
+                                <button class="primary-btn1 two w-100"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#user-login">Login to Send Enquiry</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if request.user.is_authenticated %}
+        <script>
+document.getElementById("transportEnquiryForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    fetch("{% url 'transport:enquiry' %}", {
+        method: "POST",
+        body: new FormData(this),
+        headers: {
+            "X-CSRFToken": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Enquiry submitted successfully!");
+            location.reload();
+        } else {
+            alert("Something went wrong!");
+        }
+    })
+    .catch(() => {
+        alert("Server error, try again");
+    });
+});
+        </script>
+    {% endif %}
+{% endblock %}

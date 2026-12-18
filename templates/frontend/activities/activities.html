@@ -1,0 +1,288 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+    <div class="breadcrumb-section"
+         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3) 101.02% ), url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}')">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 d-flex justify-content-center">
+                    <div class="banner-content text-center">
+                        <h1>Activities</h1>
+                        <ul class="breadcrumb-list">
+                            <li>
+                                <a href="{% url 'frontend:home' %}">Home</a>
+                            </li>
+                            <li>Activities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Start Activitis section -->
+    <div class="activites-pages pt-120 mb-120">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-xl-4 d-none d-xl-block">
+                    <div class="sidebar-area">
+                        <form method="get">
+                            <!-- LOCATION FILTER -->
+                            <div class="single-widget mb-30">
+                                <h5 class="widget-title">Location</h5>
+                                <ul class="category-list">
+                                    {% for loc in locations %}
+                                        <li>
+                                            <label class="d-flex align-items-center gap-2">
+                                                <input type="checkbox"
+                                                       name="location"
+                                                       value="{{ loc.slug }}"
+                                                       {% if loc.slug in selected_locations %}checked{% endif %}
+                                                       onchange="this.form.submit();">
+                                                <span>{{ loc.name }}</span>
+                                            </label>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <!-- CATEGORY FILTER -->
+                            <div class="single-widget mb-30">
+                                <h5 class="widget-title">Category</h5>
+                                <ul class="category-list">
+                                    {% for cat in categories %}
+                                        <li>
+                                            <label class="d-flex align-items-center gap-2">
+                                                <input type="checkbox"
+                                                       name="category"
+                                                       value="{{ cat.slug }}"
+                                                       {% if cat.slug in selected_categories %}checked{% endif %}
+                                                       onchange="this.form.submit();">
+                                                <span>{{ cat.name }}</span>
+                                            </label>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% if selected_locations or selected_categories %}
+                                <a href="{% url 'activities:list' %}" class="primary-btn2 w-100">Clear Filters</a>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+                <div class="col-xl-8 order-lg-2 order-1">
+                    <div class="row g-4">
+                        {% for activity in activities %}
+                            <div class="col-xl-6 col-lg-6 col-sm-6">
+                                <div class="package-card transport-card-pro">
+                                    <!-- IMAGE -->
+                                    <div class="package-card-img-wrap">
+                                        <img src="{{ activity.cover_image.url }}" alt="{{ activity.title }}">
+                                        {% if activity.locations.exists %}
+                                            <div class="batch">
+                                                <div class="location">
+                                                    <i class="bi bi-geo-alt"></i>
+                                                    <ul class="location-list">
+                                                        {% for loc in activity.locations.all %}<li>{{ loc.name }}</li>{% endfor %}
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <!-- CONTENT -->
+                                    <div class="package-card-content">
+                                        <!-- TITLE -->
+                                        <div class="card-content-top">
+                                            <h5 class="mb-10">{{ activity.title }}</h5>
+                                            <!-- META INFO -->
+                                            <ul class="meta-list transport-meta mb-10">
+                                                {% if activity.locations.exists %}
+                                                    <li>
+                                                        <i class="bi bi-geo-alt-fill"></i>
+                                                        {% for loc in activity.locations.all %}
+                                                            {{ loc.name }}
+                                                            {% if not forloop.last %},{% endif %}
+                                                        {% endfor %}
+                                                    </li>
+                                                {% endif %}
+                                                {% if activity.category %}
+                                                    <li>
+                                                        <i class="bi bi-tags-fill"></i>
+                                                        {{ activity.category.name }}
+                                                    </li>
+                                                {% endif %}
+                                            </ul>
+                                            <!-- SHORT DESCRIPTION -->
+                                            {% if activity.short_description %}<p>{{ activity.short_description|striptags|truncatewords:18 }}</p>{% endif %}
+                                        </div>
+                                        <!-- ACTIONS -->
+                                        <div class="content-bottom">
+                                            <div class="d-flex gap-2">
+                                                <!-- ENQUIRE -->
+                                                <a href="javascript:void(0)"
+                                                   class="primary-btn2 w-50 text-center"
+                                                   onclick="openActivityEnquiry('{{ activity.id }}','{{ activity.title }}')">
+                                                    Enquire Now
+                                                </a>
+                                                <!-- WHATSAPP -->
+                                                <a href="https://wa.me/{{ activity.whatsapp_number|default:'919999999999' }}?text= Hi%20Team,%0A I%20am%20interested%20in%20the%20following%20activity:%0A %0A Activity:%20{{ activity.title }}%0A {% for loc in activity.locations.all %} Location:%20{{ loc.name }}%0A {% endfor %} %0A Please%20share%20details%20and%20availability."
+                                                   target="_blank"
+                                                   class="primary-btn2 w-50 text-center">
+                                                    <i class="bx bxl-whatsapp"></i>
+                                                    WhatsApp
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p>No activities found.</p>
+                        {% endfor %}
+                    </div>
+                    <!-- PAGINATION -->
+                    <div class="row mt-70">
+                        <div class="col-lg-12">
+                            <nav class="inner-pagination-area mt-50">
+                                <ul class="pagination-list">
+                                    {% if page_obj.has_previous %}
+                                        <li>
+                                            <a href="?page={{ page_obj.previous_page_number }}">
+                                                <i class="bi bi-chevron-left"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                    {% for num in page_obj.paginator.page_range %}
+                                        <li>
+                                            <a href="?page={{ num }}"
+                                               class="{% if page_obj.number == num %}active{% endif %}">{{ num }}</a>
+                                        </li>
+                                    {% endfor %}
+                                    {% if page_obj.has_next %}
+                                        <li>
+                                            <a href="?page={{ page_obj.next_page_number }}">
+                                                <i class="bi bi-chevron-right"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Activitis section -->
+    <div class="modal fade" id="activityEnquiryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Activity Enquiry</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="activityEnquiryForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="activity_id" id="activity_id">
+                    <div class="modal-body">
+                        <div class="form-inner mb-20">
+                            <label>Phone Number</label>
+                            <input type="text" name="phone" required>
+                        </div>
+                        <div class="form-inner mb-20">
+                            <label>Preferred Date</label>
+                            <input type="date" name="date">
+                        </div>
+                        <div class="form-inner mb-20">
+                            <label>Message</label>
+                            <textarea name="message" rows="4">
+            Hello Team,
+
+            I am interested in the following activity:
+
+            Activity: {{ activity.title }}
+            {% for loc in activity.locations.all %}Location: {{ loc.name }}{% endfor %}
+
+            Please share details, availability and price.
+
+            Thank you.
+                </textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="primary-btn2 w-100">Submit Enquiry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+function openActivityEnquiry(activityId, title) {
+
+    {% if not request.user.is_authenticated %}
+        new bootstrap.Modal(
+            document.getElementById("user-login")
+        ).show();
+        return;
+    {% endif %}
+
+    document.getElementById("activity_id").value = activityId;
+
+    document.querySelector(
+        '#activityEnquiryForm textarea[name="message"]'
+    ).value =
+`Hello Team,
+
+I am interested in the following activity:
+
+Activity: ${title}
+
+Please share details, availability and price.
+
+Thank you.`;
+
+    new bootstrap.Modal(
+        document.getElementById("activityEnquiryModal")
+    ).show();
+}
+    </script>
+    <script>
+document.getElementById("activityEnquiryForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    fetch("{% url 'activities:enquiry' %}", {
+        method: "POST",
+        body: new FormData(this),
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken")
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Enquiry submitted successfully!");
+            location.reload();
+        } else {
+            alert("Something went wrong!");
+        }
+    })
+    .catch(() => {
+        alert("Server error. Please try again.");
+    });
+});
+    </script>
+    <script>
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+    </script>
+{% endblock %}

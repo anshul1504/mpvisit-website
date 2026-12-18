@@ -1,0 +1,12 @@
+<!-- templates/dashboard/home.html -->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dashboard</title>
+    </head>
+    <body>
+        <h1>Dashboard App Working ✅</h1>
+        <p>User: {{ request.user.email }}</p>
+        <a href="{% url 'accounts:logout' %}">Logout</a>
+    </body>
+</html>

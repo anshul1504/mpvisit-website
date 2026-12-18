@@ -1,0 +1,204 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+    <!-- =======================
+ BREADCRUMB
+======================= -->
+    <div class="breadcrumb-section"
+         style="background-image: linear-gradient( 270deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3) 101.02% ), url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}')">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 d-flex justify-content-center">
+                    <div class="banner-content text-center">
+                        <h1>Transport</h1>
+                        <ul class="breadcrumb-list">
+                            <li>
+                                <a href="{% url 'frontend:home' %}">Home</a>
+                            </li>
+                            <li>Transport</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- =======================
+ TRANSPORT LISTING
+======================= -->
+    <div class="transport-page pt-120 mb-120">
+        <div class="container">
+            <div class="row g-4">
+                <!-- =======================
+             SIDEBAR
+            ======================= -->
+                <div class="col-xl-4 d-none d-xl-block">
+                    <div class="sidebar-area">
+                        <form method="get">
+                            <!-- SEARCH -->
+                            <div class="single-widget mb-30">
+                                <h5 class="widget-title">Search Vehicle</h5>
+                                <div class="search-box">
+                                    <input type="text"
+                                           name="search"
+                                           value="{{ search|default:'' }}"
+                                           placeholder="Search vehicle name">
+                                    <button type="submit">
+                                        <i class="bx bx-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- VEHICLE TYPE -->
+                            <div class="single-widget mb-30">
+                                <h5 class="widget-title">Vehicle Type</h5>
+                                <ul class="category-list">
+                                    {% for cat in categories %}
+                                        <li>
+                                            <label class="d-flex align-items-center gap-2">
+                                                <input type="radio"
+                                                       name="category"
+                                                       value="{{ cat.slug }}"
+                                                       {% if cat.slug == selected_category %}checked{% endif %}
+                                                       onchange="this.form.submit();">
+                                                <span>{{ cat.name }}</span>
+                                            </label>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% if selected_category or search %}
+                                <a href="{% url 'transport:list' %}"
+                                   class="primary-btn2 w-100 text-center">Clear Filters</a>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+                <!-- =======================
+             VEHICLE CARDS
+            ======================= -->
+                <div class="col-xl-8">
+                    <div class="row g-4">
+                        {% for v in vehicles %}
+                            <div class="col-xl-6 col-lg-6 col-sm-6">
+                                <!-- FULL CLICKABLE CARD -->
+                                <div class="package-card transport-card-pro position-relative">
+                                    <!-- CARD CLICK LINK -->
+                                    <a href="{% url 'transport:detail' v.slug %}"
+                                       class="stretched-link"
+                                       aria-label="View {{ v.name }}"></a>
+                                    <!-- IMAGE -->
+                                    <div class="package-card-img-wrap">
+                                        <img src="{{ v.cover_image.url }}" alt="{{ v.name }}">
+                                        <div class="batch">
+                                            <div class="location">
+                                                <i class="bi bi-truck"></i>
+                                                <ul class="location-list">
+                                                    <li>{{ v.category.name }}</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- CONTENT -->
+                                    <div class="package-card-content">
+                                        <div class="card-content-top">
+                                            <h5 class="mb-10">{{ v.name }}</h5>
+                                            <!-- META -->
+                                            <ul class="meta-list transport-meta mb-10">
+                                                <li>
+                                                    <i class="bi bi-people-fill"></i>
+                                                    {{ v.seating_capacity }} Seater
+                                                </li>
+                                                <li>
+                                                    <i class="bi bi-snow"></i>
+                                                    {{ v.ac_type }}
+                                                </li>
+                                                {% if v.driver_included %}
+                                                    <li>
+                                                        <i class="bi bi-person-badge"></i>
+                                                        Driver Included
+                                                    </li>
+                                                {% endif %}
+                                                <li>
+                                                    <i class="bi bi-droplet-fill"></i>
+                                                    {{ v.get_fuel_policy_display }}
+                                                </li>
+                                            </ul>
+                                            <!-- PRICE -->
+                                            <ul class="meta-list transport-meta mb-10">
+                                                {% if v.show_price and v.price_per_km %}
+                                                    <li>
+                                                        <i class="bi bi-speedometer2"></i>
+                                                        ₹ {{ v.price_per_km }} / KM
+                                                    </li>
+                                                {% else %}
+                                                    <li>
+                                                        <i class="bi bi-currency-rupee"></i>
+                                                        Price on Enquiry
+                                                    </li>
+                                                {% endif %}
+                                            </ul>
+                                            {% if v.suitable_for %}
+                                                <p class="mb-10">
+                                                    <strong>Suitable for:</strong>
+                                                    {{ v.suitable_for }}
+                                                </p>
+                                            {% endif %}
+                                            {% if v.short_description %}<p>{{ v.short_description|striptags|truncatewords:18 }}</p>{% endif %}
+                                        </div>
+                                        <!-- ACTION BUTTONS -->
+                                        <div class="content-bottom position-relative">
+                                            <div class="d-flex gap-2">
+                                                <a href="{% url 'transport:detail' v.slug %}"
+                                                   class="primary-btn2 w-50 text-center"
+                                                   onclick="event.stopPropagation();">View Details</a>
+                                                <a href="https://wa.me/{{ v.whatsapp_number|default:'919999999999' }}?text= Hello%20Team,%0A Vehicle:%20{{ v.name }}%0A Type:%20{{ v.category.name }}%0A Capacity:%20{{ v.seating_capacity }}%20Seater%0A Fuel:%20{{ v.get_fuel_policy_display }}%0A %0APlease%20share%20availability%20and%20charges."
+                                                   target="_blank"
+                                                   class="primary-btn2 w-50 text-center"
+                                                   onclick="event.stopPropagation();">
+                                                    <i class="bx bxl-whatsapp"></i>
+                                                    WhatsApp
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p>No vehicles available.</p>
+                        {% endfor %}
+                    </div>
+                    <!-- =======================
+                 PAGINATION
+                ======================= -->
+                    <div class="row mt-70">
+                        <div class="col-lg-12">
+                            <nav class="inner-pagination-area">
+                                <ul class="pagination-list">
+                                    {% if page_obj.has_previous %}
+                                        <li>
+                                            <a href="?page={{ page_obj.previous_page_number }}">
+                                                <i class="bi bi-chevron-left"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                    {% for num in page_obj.paginator.page_range %}
+                                        <li>
+                                            <a href="?page={{ num }}"
+                                               class="{% if page_obj.number == num %}active{% endif %}">{{ num }}</a>
+                                        </li>
+                                    {% endfor %}
+                                    {% if page_obj.has_next %}
+                                        <li>
+                                            <a href="?page={{ page_obj.next_page_number }}">
+                                                <i class="bi bi-chevron-right"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

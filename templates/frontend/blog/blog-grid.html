@@ -1,0 +1,116 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+    <div class="breadcrumb-section"
+         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0.3) 101.02% ), url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}')">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 d-flex justify-content-center">
+                    <div class="banner-content">
+                        <h1>Blog</h1>
+                        <ul class="breadcrumb-list">
+                            <li>
+                                <a href="{% url 'frontend:home' %}">Home</a>
+                            </li>
+                            <li>Blog</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Start Blog Grid section -->
+    <div class="blod-grid-section pt-120 mb-120">
+        <div class="container">
+            <!-- BLOG GRID -->
+            <div class="row g-md-4 gy-5 mb-70">
+                {% for blog in page_obj %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="blog-card">
+                            <div class="blog-card-img-wrap">
+                                <a href="{% url 'blog:blog-details' blog.slug %}" class="card-img">
+                                    {% if blog.image %}
+                                        <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+                                    {% else %}
+                                        <img src="{% static 'frontend/images/innerpage/blog-grid-img1.jpg' %}"
+                                             alt="">
+                                    {% endif %}
+                                </a>
+                                <a href="{% url 'blog:blog-details' blog.slug %}" class="date">
+                                    <span>
+                                        <strong>{{ blog.created_at|date:"d" }}</strong>
+                                        <br>
+                                        {{ blog.created_at|date:"F" }}
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="blog-card-content">
+                                <h5>
+                                    <a href="{% url 'blog:blog-details' blog.slug %}">{{ blog.title }}</a>
+                                </h5>
+                                <!-- DESC -->
+                                <p>
+                                    <a href="{% url 'blog:blog-details' blog.slug %}" style="color:black;">{{ blog.short_description|truncatewords:18 }}</a>
+                                </p>
+                                <div class="bottom-area">
+                                    <a href="{% url 'blog:blog-details' blog.slug %}">
+                                        View Post
+                                        <span>
+                                            <!-- SVG SAME -->
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 width="14"
+                                                 height="12"
+                                                 viewBox="0 0 14 12"
+                                                 fill="none">
+                                                <path d="M2.07617 8.73272L12.1899 2.89355" stroke-linecap="round" />
+                                                <path d="M10.412 7.59764L12.1908 2.89295L7.22705 2.08105" stroke-linecap="round" />
+                                            </svg>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <!-- PAGINATION (SAME DESIGN, LOGIC INJECTED) -->
+            {% if page_obj.has_other_pages %}
+                <div class="row">
+                    <div class="col-lg-12">
+                        <nav class="inner-pagination-area">
+                            <ul class="pagination-list">
+                                {% if page_obj.has_previous %}
+                                    <li>
+                                        <a href="?page={{ page_obj.previous_page_number }}"
+                                           class="shop-pagi-btn">
+                                            <i class="bi bi-chevron-left"></i>
+                                        </a>
+                                    </li>
+                                {% endif %}
+                                {% for num in page_obj.paginator.page_range %}
+                                    {% if page_obj.number == num %}
+                                        <li>
+                                            <a href="#" class="active">{{ num }}</a>
+                                        </li>
+                                    {% else %}
+                                        <li>
+                                            <a href="?page={{ num }}">{{ num }}</a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                                {% if page_obj.has_next %}
+                                    <li>
+                                        <a href="?page={{ page_obj.next_page_number }}" class="shop-pagi-btn">
+                                            <i class="bi bi-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <!-- End Blog Grid section -->
+{% endblock %}

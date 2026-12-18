@@ -1,0 +1,302 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+    <div class="breadcrumb-section"
+         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3) 101.02% ), url('{% if hotel.cover_image %}{{ hotel.cover_image.url }}{% else %}{% static "frontend/images/innerpage/inner-banner-bg.png" %}{% endif %}')">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 d-flex justify-content-center">
+                    <div class="banner-content text-center">
+                        <h1>{{ hotel.name }}</h1>
+                        <ul class="breadcrumb-list">
+                            <li>
+                                <a href="{% url 'frontend:home' %}">Home</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'hotels:list' %}">Hotels</a>
+                            </li>
+                            <li>{{ hotel.city }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Start Room Details section -->
+    <div class="room-details-area pt-120 mb-120">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="room-img-group mb-50">
+                        <div class="row g-3">
+                            {% with images=hotel.images.all %}
+                                {% if images|length > 0 %}
+                                    <!-- LEFT BIG IMAGE -->
+                                    <div class="col-lg-6">
+                                        <div class="gallery-img-wrap">
+                                            <img src="{{ images.0.image.url }}" alt="{{ hotel.name }}">
+                                            <a data-fancybox="hotel-gallery" href="{{ images.0.image.url }}">
+                                                <i class="bi bi-eye"></i> View Image
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <!-- RIGHT GRID -->
+                                    <div class="col-lg-6">
+                                        <div class="row g-3">
+                                            {% for img in images|slice:"1:5" %}
+                                                <div class="col-6">
+                                                    <div class="gallery-img-wrap {% if forloop.last and images|length > 5 %}active{% endif %}">
+                                                        <img src="{{ img.image.url }}" alt="{{ hotel.name }}">
+                                                        <a data-fancybox="hotel-gallery" href="{{ img.image.url }}">
+                                                            <i class="bi bi-eye"></i> View Image
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                            {% if images|length > 5 %}
+                                                <div class="col-6">
+                                                    <div class="gallery-img-wrap active">
+                                                        <img src="{{ images.4.image.url }}" alt="{{ hotel.name }}">
+                                                        <button class="StartSlideShowFirstImage">
+                                                            <i class="bi bi-plus-lg"></i> View More Images
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <!-- HIDDEN IMAGES (FOR FANCYBOX SLIDESHOW) -->
+                                    <div class="others-image-wrap d-none">
+                                        {% for img in images %}
+                                            <a data-fancybox="hotel-gallery" href="{{ img.image.url }}">
+                                                <img src="{{ img.image.url }}" alt="{{ hotel.name }}">
+                                            </a>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <p>No images available.</p>
+                                {% endif %}
+                            {% endwith %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% if hotel.images.all %}
+                <div class="others-image-wrap d-none">
+                    {% for img in hotel.images.all %}
+                        <a href="{{ img.image.url }}" data-fancybox="hotel-gallery">
+                            <img src="{{ img.image.url }}" alt="{{ hotel.name }}">
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="row g-xl-4 gy-5">
+                <div class="col-xl-8">
+                    <div class="location-and-review">
+                        <div class="location">
+                            <p>
+                                <i class="bi bi-geo-alt"></i>
+                                {{ hotel.address }}
+                                {% if hotel.address %}
+                                    -
+                                    <a href="https://www.google.com/maps/search/?api=1&query={{ hotel.address|urlencode }}"
+                                       target="_blank">See Map</a>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="hotel-title-price d-flex justify-content-between align-items-center flex-wrap mb-20">
+                        <!-- HOTEL NAME -->
+                        <h2 class="hotel-title">{{ hotel.name }}</h2>
+                        <!-- PRICE / CTA -->
+                        <div class="price-area text-end">
+                            {% if hotel.price_type == "fixed" and hotel.starting_price %}
+                                <h6>
+                                    ₹{{ hotel.starting_price }}
+                                    <span>/ night</span>
+                                </h6>
+                                <p class="mb-0">Taxes Included</p>
+                            {% else %}
+                                <a href="https://wa.me/{{ hotel.whatsapp_number|default:'919999999999' }}?text= Hi%20Team,%0A I%20am%20interested%20in%20the%20following%20hotel:%0A %0A Hotel%20ID:%20{{ hotel.hotel_id }}%0A Hotel:%20{{ hotel.name }}%0A City:%20{{ hotel.city.name }}%0A %0A Kindly%20share%20price%20and%20availability."
+                                   target="_blank"
+                                   class="primary-btn2 action-btn">
+                                    <i class="bx bxl-whatsapp"></i> Price on Request
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="hotel-meta mb-10">
+                        <ul class="review-area d-flex align-items-center gap-10">
+                            <li class="stars">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= hotel.star_rating %}
+                                        <i class="bi bi-star-fill"></i>
+                                    {% else %}
+                                        <i class="bi bi-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </li>
+                        </ul>
+                    </div>
+                    {% if hotel.overview %}
+                        <div class="hotel-overview mb-40">
+                            <h4>Overview</h4>
+                            <div class="overview-content">{{ hotel.overview|safe }}</div>
+                        </div>
+                    {% endif %}
+                    {% if hotel.amenities.all %}
+                        <div class="room-feature-wrap mb-40">
+                            <h4>Highlights</h4>
+                            <ul class="room-features">
+                                {% for amenity in hotel.amenities.all %}
+                                    <li>
+                                        {% if amenity.icon %}
+                                            <i class="bi bi-check-circle"></i>
+                                        {% else %}
+                                            <i class="bi bi-check-circle"></i>
+                                        {% endif %}
+                                        {{ amenity.name }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    {% if hotel.facilities.all %}
+                        <div class="facilities mb-40">
+                            <h4>Facilities</h4>
+                            <ul class="extra-service mb-20">
+                                {% for facility in hotel.facilities.all %}
+                                    <li>
+                                        {% if facility.icon_class %}
+                                            <i class="{{ facility.icon_class }}"></i>
+                                        {% else %}
+                                            <i class="bi bi-check-circle"></i>
+                                        {% endif %}
+                                        {{ facility.name }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    {% if hotel.pets_policy %}
+                        <div class="hotel-policy mb-30">
+                            <h4>Pets</h4>
+                            {% if hotel.pets_policy == "allowed" %}
+                                <p>
+                                    <i class="bi bi-check-circle"></i> Pets are allowed
+                                </p>
+                            {% elif hotel.pets_policy == "not_allowed" %}
+                                <p>
+                                    <i class="bi bi-x-circle"></i> Pets are not allowed
+                                </p>
+                            {% elif hotel.pets_policy == "on_request" %}
+                                <p>
+                                    <i class="bi bi-info-circle"></i> Pets allowed on request
+                                </p>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    {% if hotel.children_policy %}
+                        <div class="hotel-policy mb-30">
+                            <h4>Children and Extra Beds</h4>
+                            <div class="policy-content">{{ hotel.children_policy|safe }}</div>
+                        </div>
+                    {% endif %}
+                    {% if hotel.terms_conditions %}
+                        <div class="hotel-policy mb-40">
+                            <h4>Terms & Conditions</h4>
+                            <div class="policy-content">{{ hotel.terms_conditions|safe }}</div>
+                        </div>
+                    {% endif %}
+                    {% if hotel.cancellation_policy %}
+                        <div class="hotel-policy mb-40">
+                            <h4>Cancellation Policy</h4>
+                            <div class="policy-content">{{ hotel.cancellation_policy|safe }}</div>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="col-xl-4">
+                    <div class="booking-form-wrap mb-30">
+                        <h4>Send Hotel Inquiry</h4>
+                        <p>Fill the form below and our agent will contact you shortly.</p>
+                        {% if request.user.is_authenticated %}
+                            <div class="sidebar-booking-form">
+                                <form method="post" action="{% url 'hotels:inquiry' hotel.slug %}">
+                                    {% csrf_token %}
+                                    <!-- USER NAME -->
+                                    <div class="form-inner mb-20">
+                                        <label>Full Name</label>
+                                        <input type="text"
+                                               value="{% if request.user.get_full_name %}{{ request.user.get_full_name }}{% else %}{{ request.user.email }}{% endif %}"
+                                               readonly>
+                                    </div>
+                                    <!-- USER EMAIL -->
+                                    <div class="form-inner mb-20">
+                                        <label>Email Address</label>
+                                        <input type="email" value="{{ request.user.email }}" readonly>
+                                    </div>
+                                    <!-- PHONE -->
+                                    <div class="form-inner mb-20">
+                                        <label>
+                                            Phone Number <span>*</span>
+                                        </label>
+                                        <input type="text"
+                                               name="phone"
+                                               placeholder="Enter your phone number"
+                                               required>
+                                    </div>
+                                    <!-- CHECK IN -->
+                                    <div class="form-inner mb-20">
+                                        <label>
+                                            Check In Date <span>*</span>
+                                        </label>
+                                        <input type="date" name="check_in" required>
+                                    </div>
+                                    <!-- CHECK OUT -->
+                                    <div class="form-inner mb-20">
+                                        <label>
+                                            Check Out Date <span>*</span>
+                                        </label>
+                                        <input type="date" name="check_out" required>
+                                    </div>
+                                    <!-- GUESTS -->
+                                    <div class="form-inner mb-20">
+                                        <label>
+                                            No. of Guests <span>*</span>
+                                        </label>
+                                        <input type="number"
+                                               name="guests"
+                                               min="1"
+                                               placeholder="Number of guests"
+                                               required>
+                                    </div>
+                                    <!-- MESSAGE -->
+                                    <div class="form-inner mb-30">
+                                        <label>Message</label>
+                                        <textarea name="message" placeholder="Any special requirement (optional)"></textarea>
+                                    </div>
+                                    <!-- SUBMIT -->
+                                    <div class="form-inner">
+                                        <button type="submit" class="primary-btn1 two">Send Inquiry</button>
+                                    </div>
+                                </form>
+                            </div>
+                        {% else %}
+                            <!-- LOGIN REQUIRED -->
+                            <div class="sidebar-booking-form text-center">
+                                <p>
+                                    <strong>Please login to send inquiry.</strong>
+                                </p>
+                                <button type="button"
+                                        class="primary-btn1 two"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#user-login">Login to Continue</button>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Room Details section -->
+{% endblock %}

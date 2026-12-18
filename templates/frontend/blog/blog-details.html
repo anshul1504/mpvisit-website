@@ -1,0 +1,371 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+    <div class="breadcrumb-section"
+         style="background-image: linear-gradient( 270deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45) 101.02% ), {% if blog.image %} url('{{ blog.image.url }}') {% else %} url('{% static "frontend/images/innerpage/inner-banner-bg.png" %}') {% endif %};
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 d-flex justify-content-center">
+                    <div class="banner-content text-center">
+                        <!-- PAGE TITLE -->
+                        <h1>{{ blog.title }}</h1>
+                        <!-- BREADCRUMB -->
+                        <ul class="breadcrumb-list">
+                            <li>
+                                <a href="{% url 'frontend:home' %}">Home</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'blog:blog-grid' %}">Blog</a>
+                            </li>
+                            <li>{{ blog.title }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Start Blog Details section -->
+    <div class="blog-details-section pt-120 mb-120">
+        <div class="container">
+            <div class="row g-lg-4 gy-5 justify-content-center">
+                <div class="col-lg-8">
+                    <div class="post-thumb mb-30">
+                        {% if blog.image %}
+                            <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+                        {% else %}
+                            <img src="{% static 'frontend/images/innerpage/blog-standard-img2.jpg' %}"
+                                 alt="">
+                        {% endif %}
+                    </div>
+                    <div class="post-title mb-40">
+                        <h1>{{ blog.title }}</h1>
+                    </div>
+                    <div class="blog-meta two mb-50">
+                        <ul>
+                            <li>
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="16"
+                                     height="16"
+                                     viewBox="0 0 16 16">
+                                    <g>
+                                    <path d="M8 0C3.60594 0 0 3.60594 0 8C0 12.3941 3.60594 16 8 16C12.3941 16 16 12.3941 16 8C16 3.60594 12.3941 0 8 0ZM11.646 3.69106C11.8291 3.508 12.1259 3.508 12.3089 3.69106C12.492 3.87413 12.492 4.17091 12.3089 4.35397C12.1259 4.53703 11.8291 4.53703 11.646 4.35397C11.463 4.17091 11.463 3.87413 11.646 3.69106ZM7.53125 2.375C7.53125 2.11591 7.74091 1.90625 8 1.90625C8.25909 1.90625 8.46875 2.11591 8.46875 2.375V3.3125C8.46875 3.57159 8.25909 3.78125 8 3.78125C7.74091 3.78125 7.53125 3.57159 7.53125 3.3125V2.375ZM2.375 8.46875C2.11591 8.46875 1.90625 8.25909 1.90625 8C1.90625 7.74091 2.11591 7.53125 2.375 7.53125H3.3125C3.57159 7.53125 3.78125 7.74091 3.78125 8C3.78125 8.25909 3.57159 8.46875 3.3125 8.46875H2.375ZM4.35397 12.3089C4.17091 12.492 3.87413 12.492 3.69106 12.3089C3.508 12.1259 3.508 11.8291 3.69106 11.646C3.87413 11.4629 4.17091 11.4629 4.35397 11.646C4.53703 11.8291 4.53703 12.1259 4.35397 12.3089ZM4.35397 4.35397C4.17091 4.53703 3.87413 4.53703 3.69106 4.35397C3.508 4.17091 3.508 3.87413 3.69106 3.69106C3.87413 3.508 4.17091 3.508 4.35397 3.69106C4.53703 3.87413 4.53703 4.17091 4.35397 4.35397ZM8.46875 13.625C8.46875 13.8841 8.25909 14.0938 8 14.0938C7.74091 14.0938 7.53125 13.8841 7.53125 13.625V12.6875C7.53125 12.4284 7.74091 12.2188 8 12.2188C8.25909 12.2188 8.46875 12.4284 8.46875 12.6875V13.625ZM11.1439 11.1439C10.9608 11.327 10.6642 11.327 10.4811 11.1439L7.66856 8.33141C7.58069 8.24353 7.53125 8.1245 7.53125 8V5.1875C7.53125 4.92841 7.74091 4.71875 8 4.71875C8.25909 4.71875 8.46875 4.92841 8.46875 5.1875V7.80591L11.1439 10.4811C11.327 10.6642 11.327 10.9608 11.1439 11.1439ZM12.3089 12.3089C12.1259 12.492 11.8291 12.492 11.646 12.3089C11.463 12.1259 11.463 11.8291 11.646 11.646C11.8291 11.4629 12.1259 11.4629 12.3089 11.646C12.492 11.8291 12.492 12.1259 12.3089 12.3089ZM14.0938 8C14.0938 8.25909 13.8841 8.46875 13.625 8.46875H12.6875C12.4284 8.46875 12.2188 8.25909 12.2188 8C12.2188 7.74091 12.4284 7.53125 12.6875 7.53125H13.625C13.8841 7.53125 14.0938 7.74091 14.0938 8Z" />
+                                    </g>
+                                </svg>
+                                5 Min reads
+                            </li>
+                            <li>
+                                <a href="#comment-area">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                         width="16"
+                                         height="16"
+                                         viewBox="0 0 16 16">
+                                        <g>
+                                        <path d="M14.5672 14.9619C14.5917 15.0728 14.5913 15.1878 14.5658 15.2986C14.5403 15.4093 14.4905 15.513 14.42 15.6021C14.3494 15.6912 14.2599 15.7635 14.158 15.8136C14.056 15.8638 13.9441 15.8906 13.8305 15.8922C13.7133 15.8916 13.5977 15.8643 13.4925 15.8124L12.1483 15.1555C10.8921 15.6143 9.51644 15.6277 8.2515 15.1936C6.98655 14.7595 5.90904 13.9042 5.19922 12.7708C6.15026 12.8941 7.11661 12.8159 8.03545 12.5413C8.95429 12.2667 9.80505 11.8018 10.5324 11.1768C11.2598 10.5518 11.8476 9.78079 12.2575 8.91379C12.6674 8.0468 12.8902 7.10326 12.9116 6.14449C12.9119 5.70944 12.8674 5.27551 12.7787 4.84961C13.6879 5.29062 14.4611 5.96909 15.0165 6.81329C15.572 7.65749 15.8891 8.63608 15.9342 9.64561C15.9643 10.4111 15.8346 11.1744 15.5535 11.887C15.2724 12.5996 14.846 13.2459 14.3014 13.7847L14.5672 14.9619Z" />
+                                        <path d="M6.0757 0.216195C4.48484 0.198449 2.95187 0.812289 1.81293 1.92312C0.673981 3.03395 0.0220199 4.5511 1.29169e-06 6.1419C-0.000538167 6.94954 0.167902 7.74837 0.494497 8.48703C0.821091 9.22569 1.29861 9.88786 1.89638 10.431L1.65183 11.7365C1.63148 11.8461 1.63545 11.9588 1.66346 12.0668C1.69147 12.1747 1.74285 12.2751 1.81395 12.361C1.88505 12.4469 1.97414 12.5161 2.07493 12.5638C2.17572 12.6114 2.28575 12.6364 2.39724 12.6368C2.52333 12.6366 2.64739 12.6052 2.75837 12.5453L4.19679 11.7726C4.8041 11.9674 5.43791 12.067 6.0757 12.068C7.66662 12.0857 9.19965 11.4718 10.3386 10.3609C11.4776 9.25002 12.1295 7.73277 12.1514 6.1419C12.1294 4.5511 11.4774 3.03395 10.3385 1.92312C9.19953 0.812289 7.66656 0.198449 6.0757 0.216195ZM3.79731 7.05136C3.64711 7.05136 3.50027 7.00681 3.37538 6.92336C3.25049 6.83991 3.15314 6.7213 3.09566 6.58253C3.03818 6.44375 3.02314 6.29105 3.05244 6.14373C3.08175 5.99641 3.15408 5.86109 3.26029 5.75487C3.36651 5.64866 3.50183 5.57633 3.64915 5.54702C3.79647 5.51772 3.94917 5.53276 4.08795 5.59024C4.22672 5.64772 4.34533 5.74507 4.42878 5.86996C4.51223 5.99485 4.55678 6.14169 4.55678 6.29189C4.55678 6.49332 4.47676 6.68649 4.33433 6.82891C4.19191 6.97134 3.99874 7.05136 3.79731 7.05136ZM6.0757 7.05136C5.92549 7.05136 5.77866 7.00681 5.65377 6.92336C5.52887 6.83991 5.43153 6.7213 5.37405 6.58253C5.31657 6.44375 5.30153 6.29105 5.33083 6.14373C5.36013 5.99641 5.43247 5.86109 5.53868 5.75487C5.64489 5.64866 5.78022 5.57633 5.92754 5.54702C6.07486 5.51772 6.22756 5.53276 6.36633 5.59024C6.50511 5.64772 6.62372 5.74507 6.70717 5.86996C6.79062 5.99485 6.83516 6.14169 6.83516 6.29189C6.83516 6.49332 6.75515 6.68649 6.61272 6.82891C6.47029 6.97134 6.27712 7.05136 6.0757 7.05136ZM8.35409 7.05136C8.20388 7.05136 8.05704 7.00681 7.93215 6.92336C7.80726 6.83991 7.70992 6.7213 7.65244 6.58253C7.59495 6.44375 7.57991 6.29105 7.60922 6.14373C7.63852 5.99641 7.71085 5.86109 7.81707 5.75487C7.92328 5.64866 8.0586 5.57633 8.20592 5.54702C8.35324 5.51772 8.50595 5.53276 8.64472 5.59024C8.78349 5.64772 8.90211 5.74507 8.98556 5.86996C9.06901 5.99485 9.11355 6.14169 9.11355 6.29189C9.11355 6.49332 9.03354 6.68649 8.89111 6.82891C8.74868 6.97134 8.55551 7.05136 8.35409 7.05136Z" />
+                                        </g>
+                                    </svg>
+                                    {{ blog.comments.count }} Comment
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- SHORT DESCRIPTION -->
+                    {% if blog.short_description %}<p class="first-para">{{ blog.short_description|linebreaks }}</p>{% endif %}
+                    <br>
+                    <div class="blog-content">{{ blog.content|safe }}</div>
+                    <blockquote>
+                        <div class="tag-and-social-area mb-30">
+                            <div class="bolg-tag">
+                                <ul class="tag-list">
+                                    {% for tag in blog.tags.all %}
+                                        <li>
+                                            <a href="{% url 'blog:tag' tag.slug %}">{{ tag.name }}</a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="social-area">
+                                <h6>Share On:</h6>
+                                <ul class="social-link">
+                                    <!-- FACEBOOK -->
+                                    <li>
+                                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+                                           target="_blank"
+                                           rel="noopener">
+                                            <i class="bx bxl-facebook"></i>
+                                        </a>
+                                    </li>
+                                    <!-- TWITTER / X -->
+                                    <li>
+                                        <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ blog.title|urlencode }}"
+                                           target="_blank"
+                                           rel="noopener">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 width="12"
+                                                 height="12"
+                                                 fill="currentColor"
+                                                 class="bi bi-twitter-x"
+                                                 viewBox="0 0 16 16">
+                                                <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Z" />
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <!-- WHATSAPP (MOST IMPORTANT FOR INDIA 🇮🇳) -->
+                                    <li>
+                                        <a href="https://api.whatsapp.com/send?text={{ blog.title|urlencode }}%20{{ request.build_absolute_uri }}"
+                                           target="_blank"
+                                           rel="noopener">
+                                            <i class="bx bxl-whatsapp"></i>
+                                        </a>
+                                    </li>
+                                    <!-- PINTEREST -->
+                                    <li>
+                                        <a href="https://pinterest.com/pin/create/button/?url={{ request.build_absolute_uri }}&media={{ blog.image.url }}&description={{ blog.title|urlencode }}"
+                                           target="_blank"
+                                           rel="noopener">
+                                            <i class="bx bxl-pinterest-alt"></i>
+                                        </a>
+                                    </li>
+                                    <!-- COPY LINK (BEST UX) -->
+                                    <li>
+                                        <a href="javascript:void(0);" onclick="copyBlogLink()">
+                                            <i class="bx bx-link"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row mb-100">
+                            <div class="col-lg-12">
+                                <div class="details-navigation">
+                                    <!-- PREVIOUS POST -->
+                                    {% if blog.get_previous_by_created_at %}
+                                        <div class="single-navigation">
+                                            <a class="arrow"
+                                               href="{% url 'blog:blog-details' blog.get_previous_by_created_at.slug %}">
+                                                <svg width="9"
+                                                     height="15"
+                                                     viewBox="0 0 8 13"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0 6.50008L8 0L2.90909 6.50008L8 13L0 6.50008Z"></path>
+                                                </svg>
+                                            </a>
+                                            <div class="content">
+                                                <a href="{% url 'blog:blog-details' blog.get_previous_by_created_at.slug %}">Prev Post</a>
+                                                <h6>
+                                                    <a href="{% url 'blog:blog-details' blog.get_previous_by_created_at.slug %}">
+                                                        {{ blog.get_previous_by_created_at.title }}
+                                                    </a>
+                                                </h6>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    <!-- NEXT POST -->
+                                    {% if blog.get_next_by_created_at %}
+                                        <div class="single-navigation two text-end">
+                                            <div class="content">
+                                                <a href="{% url 'blog:blog-details' blog.get_next_by_created_at.slug %}">Next Post</a>
+                                                <h6>
+                                                    <a href="{% url 'blog:blog-details' blog.get_next_by_created_at.slug %}">{{ blog.get_next_by_created_at.title }}</a>
+                                                </h6>
+                                            </div>
+                                            <a class="arrow"
+                                               href="{% url 'blog:blog-details' blog.get_next_by_created_at.slug %}">
+                                                <svg width="9"
+                                                     height="15"
+                                                     viewBox="0 0 8 13"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M8 6.50008L0 0L5.09091 6.50008L0 13L8 6.50008Z"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="comment-area" id="comment-area">
+                                <!-- COMMENT TITLE -->
+                                <div class="comment-title">
+                                    <h4>Comments ({{ comments.count|default:"00" }})</h4>
+                                    <div class="dash"></div>
+                                </div>
+                                <!-- COMMENT LIST -->
+                                <ul class="comment">
+                                    {% for comment in comments %}
+                                        {% if not comment.parent %}
+                                            <li>
+                                                <div class="single-comment-area">
+                                                    <div class="comment-content">
+                                                        <div class="author-name-deg">
+                                                            <h6>
+                                                                {% if comment.user %}
+                                                                    {{ comment.user.get_full_name|default:comment.user.email }}
+                                                                {% else %}
+                                                                    Anonymous
+                                                                {% endif %}
+                                                            </h6>
+                                                            <span>{{ comment.created_at|date:"d F, Y" }}</span>
+                                                        </div>
+                                                        <p>{{ comment.message }}</p>
+                                                        <div class="replay-btn">
+                                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                                 width="14"
+                                                                 height="11"
+                                                                 viewBox="0 0 14 11">
+                                                                <path d="M8.55126 1.11188C8.52766 1.10118 8.50182 1.09676 8.47612 1.09903C8.45042 1.1013 8.42569 1.11018 8.40419 1.12486C8.3827 1.13954 8.36513 1.15954 8.35311 1.18304C8.34109 1.20653 8.335 1.23276 8.33539 1.25932V2.52797C8.33539 2.67388 8.2791 2.81381 8.17889 2.91698C8.07868 3.02016 7.94277 3.07812 7.80106 3.07812C7.08826 3.07812 5.64984 3.08362 4.27447 3.98257C3.2229 4.66916 2.14783 5.9191 1.50129 8.24735C2.59132 7.16575 3.83632 6.57929 4.92635 6.2679Z" />
+                                                            </svg>
+                                                            Reply ({{ comment.replies.count }})
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- REPLIES -->
+                                                {% if comment.replies.all %}
+                                                    <ul class="comment-replay">
+                                                        {% for reply in comment.replies.all %}
+                                                            <li>
+                                                                <div class="single-comment-area">
+                                                                    <div class="comment-content">
+                                                                        <div class="author-name-deg">
+                                                                            <h6>
+                                                                                {% if reply.user %}
+                                                                                    {{ reply.user.get_full_name|default:reply.user.email }}
+                                                                                {% else %}
+                                                                                    Anonymous
+                                                                                {% endif %}
+                                                                            </h6>
+                                                                            <span>{{ reply.created_at|date:"d F, Y" }}</span>
+                                                                        </div>
+                                                                        <p>{{ reply.message }}</p>
+                                                                        <div class="replay-btn">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                                                 width="14"
+                                                                                 height="11"
+                                                                                 viewBox="0 0 14 11">
+                                                                                <path d="M8.55126 1.11188C8.52766 1.10118 8.50182 1.09676 8.47612 1.09903Z" />
+                                                                            </svg>
+                                                                            Reply
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                {% endif %}
+                                            </li>
+                                        {% endif %}
+                                    {% empty %}
+                                        <li>
+                                            <p>No comments yet. Be the first to comment.</p>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                                <!-- COMMENT FORM -->
+                                {% if request.user.is_authenticated %}
+                                    <form method="post">
+                                        {% csrf_token %}
+                                        <div class="form-inner mb-50">
+                                            <label>Your Message :</label>
+                                            <textarea name="message" required></textarea>
+                                        </div>
+                                        <button class="primary-btn1 btn-hover" type="submit">
+                                            Post Comment
+                                            <span></span>
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <div class="alert alert-warning mt-50">
+                                        Please
+                                        <button type="button"
+                                                class="btn btn-link p-0"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#user-login">login</button>
+                                        to post a comment.
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="sidebar-area">
+                            <!-- SEARCH -->
+                            <div class="single-widget mb-30">
+                                <h5 class="widget-title">Search Here</h5>
+                                <form method="get" action="{% url 'blog:blog-grid' %}">
+                                    <div class="search-box">
+                                        <input type="text"
+                                               name="q"
+                                               value="{{ request.GET.q }}"
+                                               placeholder="Search Here">
+                                        <button type="submit">
+                                            <i class="bx bx-search"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <!-- CATEGORIES -->
+                            <div class="single-widget mb-30">
+                                <h5 class="widget-title">Categories</h5>
+                                <ul class="category-list">
+                                    {% for category in categories %}
+                                        <li>
+                                            <a href="{% url 'blog:blog-grid' %}?category={{ category.slug }}">
+                                                {{ category.name }}
+                                                <span>({{ category.blog_count }})</span>
+                                            </a>
+                                        </li>
+                                    {% empty %}
+                                        <li>No categories found</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <!-- RECENT POSTS -->
+                            <div class="single-widget mb-30">
+                                <h5 class="widget-title">Recent Post</h5>
+                                {% for recent in recent_posts %}
+                                    <div class="recent-post-widget mb-20">
+                                        <div class="recent-post-img">
+                                            <a href="{% url 'blog:blog-details' recent.slug %}">
+                                                <img src="{{ recent.image.url }}" alt="{{ recent.title }}">
+                                            </a>
+                                        </div>
+                                        <div class="recent-post-content">
+                                            <a href="{% url 'blog:blog-details' recent.slug %}">{{ recent.created_at|date:"d F, Y" }}</a>
+                                            <h6>
+                                                <a href="{% url 'blog:blog-details' recent.slug %}">{{ recent.title|truncatewords:6 }}</a>
+                                            </h6>
+                                        </div>
+                                    </div>
+                                {% empty %}
+                                    <p>No recent posts</p>
+                                {% endfor %}
+                            </div>
+                            <!-- TAGS -->
+                            <div class="single-widget">
+                                <h5 class="widget-title">Tags</h5>
+                                <ul class="tag-list">
+                                    {% for tag in tags %}
+                                        <li>
+                                            <a href="{% url 'blog:blog-grid' %}?tag={{ tag.slug }}">{{ tag.name }}</a>
+                                        </li>
+                                    {% empty %}
+                                        <li>No tags found</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Blog Details section -->
+        <script>
+function copyBlogLink() {
+    navigator.clipboard.writeText(window.location.href);
+    alert("Blog link copied!");
+}
+        </script>
+    {% endblock %}
