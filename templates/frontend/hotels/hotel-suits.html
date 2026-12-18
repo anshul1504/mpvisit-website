@@ -42,12 +42,12 @@
                         <a href="{% url 'hotels:detail' hotel.slug %}" class="mp-hotel-img">
                             {% if hotel.cover_image %}<img src="{{ hotel.cover_image.url }}" alt="{{ hotel.name }}" loading="lazy">{% endif %}
                             <span class="mp-hotel-city"><i class="bi bi-geo-alt-fill"></i> {{ hotel.city.name }}</span>
-                            {% if hotel.images.count %}<span class="mp-hotel-photos"><i class="bi bi-images"></i> {{ hotel.images.count|add:1 }}</span>{% endif %}
+                            {% if hotel.images.count %}<span class="mp-hotel-photos"><i class="bi bi-images"></i> {{ hotel.images.count }}</span>{% endif %}
                         </a>
                         <div class="mp-hotel-body">
                             <div class="mp-hotel-stars">{% for i in "12345" %}{% if forloop.counter <= hotel.star_rating %}<i class="bi bi-star-fill"></i>{% endif %}{% endfor %}</div>
                             <h5><a href="{% url 'hotels:detail' hotel.slug %}">{{ hotel.name }}</a></h5>
-                            <p>{{ hotel.overview|striptags|truncatewords:16 }}</p>
+                            <p>{{ hotel.overview|striptags|truncatewords:16|safe }}</p>
                             <div class="mp-hotel-foot">
                                 {% if hotel.price_type == "fixed" and hotel.starting_price %}
                                     <div class="price-area"><h6>Starting From:</h6><span>&#8377;{{ hotel.starting_price|floatformat:0 }}</span></div>

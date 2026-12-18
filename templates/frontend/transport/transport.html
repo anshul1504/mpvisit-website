@@ -40,7 +40,7 @@
                     <div class="mp-hotel-card">
                         <a href="{% url 'transport:detail' v.slug %}" class="mp-hotel-img">
                             {% if v.cover_image %}<img src="{{ v.cover_image.url }}" alt="{{ v.name }}" loading="lazy">{% endif %}
-                            <span class="mp-hotel-city"><i class="bi bi-truck-front-fill"></i> {{ v.category.name }}</span>
+                            <span class="mp-hotel-city"><i class="bi bi-truck-fill"></i> {{ v.category.name }}</span>
                         </a>
                         <div class="mp-hotel-body">
                             <h5><a href="{% url 'transport:detail' v.slug %}">{{ v.name }}</a></h5>

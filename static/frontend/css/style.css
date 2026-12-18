@@ -1548,7 +1548,7 @@ ul {
   bottom: 5px;
   left: 0;
   background-color: rgba(var(--primary-color1-opc), 0.15);
-  border-radius: 20px;
+  border-radius: 6px;
   width: 100%;
   height: 15px;
 }
@@ -5050,12 +5050,12 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   animation: zoomIn 1s;
 }
 .login-modal .modal-dialog .modal-content {
-  border-radius: 20px;
+  border-radius: 6px;
   position: relative;
 }
 @media (max-width: 576px) {
   .login-modal .modal-dialog .modal-content {
-    border-radius: 10px;
+    border-radius: 6px;
   }
 }
 .login-modal .modal-dialog .modal-content .modal-clode-btn {
@@ -5104,14 +5104,14 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   border: unset;
 }
 .login-modal .modal-dialog .modal-content .modal-header img {
-  border-radius: 20px 20px 0 0;
+  border-radius: 6px 20px 0 0;
 }
 @media (max-width: 576px) {
   .login-modal .modal-dialog .modal-content .modal-header img {
     min-height: 110px;
     -o-object-fit: cover;
        object-fit: cover;
-    border-radius: 10px 10px 0 0;
+    border-radius: 6px 10px 0 0;
   }
 }
 .login-modal .modal-dialog .modal-content .modal-body {
@@ -5592,7 +5592,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   justify-content: center;
 }
 .home1-banner-bottom .filter-wrapper .nav-buttons .nav-pills {
-  border-radius: 15px 15px 0px 0px;
+  border-radius: 6px 15px 0px 0px;
   background: #EDF2DE;
   display: inline-flex;
   border-bottom: 1px solid #DBE1CD;
@@ -5604,7 +5604,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .home1-banner-bottom .filter-wrapper .nav-buttons .nav-pills .nav-item:first-child .nav-link {
-  border-radius: 15px 0 0 0;
+  border-radius: 6px 0 0 0;
   border-left: unset;
 }
 @media (max-width: 576px) {
@@ -5817,7 +5817,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .home1-banner-bottom .filter-wrapper .filter-group form .filter-area .single-search-box .searchbox-input .custom-select-dropdown .custom-select-wrap::-webkit-scrollbar-thumb {
   background-color: #ddd; /* color of the scroll thumb */
-  border-radius: 20px; /* creates padding around scroll thumb */
+  border-radius: 6px; /* creates padding around scroll thumb */
 }
 @media (max-width: 1199px) {
   .home1-banner-bottom .filter-wrapper .filter-group form .filter-area .single-search-box .searchbox-input .custom-select-dropdown .custom-select-wrap {
@@ -6081,15 +6081,15 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .home1-banner-bottom .filter-wrapper .filter-group form .filter-area .single-search-box .searchbox-input .custom-select-dropdown.style-2 .custom-select-wrap::-webkit-scrollbar {
-  border-radius: 10px; /* width of the entire scrollbar */
+  border-radius: 6px; /* width of the entire scrollbar */
 }
 .home1-banner-bottom .filter-wrapper .filter-group form .filter-area .single-search-box .searchbox-input .custom-select-dropdown.style-2 .custom-select-wrap::-webkit-scrollbar-track {
   background: var(--title-color);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .home1-banner-bottom .filter-wrapper .filter-group form .filter-area .single-search-box .searchbox-input .custom-select-dropdown.style-2 .custom-select-wrap::-webkit-scrollbar-thumb {
   background-color: var(--white-color); /* color of the scroll thumb */
-  border-radius: 10px; /* roundness of the scroll thumb */
+  border-radius: 6px; /* roundness of the scroll thumb */
 }
 .home1-banner-bottom .filter-wrapper .filter-group form .filter-area .single-search-box .searchbox-input .custom-select-dropdown.style-2 .custom-select-wrap .custom-select-search-area input {
   color: var(--white-color);
@@ -6372,7 +6372,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .home1-banner-bottom.style-4 .filter-wrapper .nav-buttons .nav-pills {
   background-color: #ECE4D7;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid rgba(16, 12, 8, 0.15);
 }
 @media (max-width: 767px) {
@@ -6402,7 +6402,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .home1-banner-bottom.style-4 .filter-wrapper .nav-buttons .nav-pills .nav-item:first-child .nav-link {
-  border-radius: 10px 0 0 10px;
+  border-radius: 6px 0 0 10px;
 }
 @media (max-width: 576px) {
   .home1-banner-bottom.style-4 .filter-wrapper .nav-buttons .nav-pills .nav-item:first-child .nav-link {
@@ -6435,7 +6435,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .home1-banner-bottom.style-4 .filter-wrapper .filter-group {
   background-color: transparent;
   border: 1px solid rgba(16, 12, 8, 0.15);
-  border-radius: 20px;
+  border-radius: 6px;
   padding: 45px 30px 25px 30px;
 }
 @media (max-width: 1799px) {
@@ -6470,7 +6470,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .home1-banner-bottom.style-4 .filter-wrapper .filter-group form .filter-area .single-search-box {
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid rgba(16, 12, 8, 0.15);
   padding: 11px 10px;
 }
@@ -6528,7 +6528,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .home1-banner-bottom.style-4 .filter-wrapper .filter-group form button {
   padding: 18px 20px;
-  border-radius: 10px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6681,7 +6681,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .destination-card img {
-  border-radius: 10px;
+  border-radius: 6px;
   width: 500px !important;
   height: 250px !important;
 }
@@ -6703,7 +6703,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background-color: rgba(16, 12, 8, 0.4);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .destination-card .card-title {
   position: absolute;
@@ -6810,7 +6810,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   flex-direction: column;
   justify-content: center;
   text-align: center;
-  border-radius: 10px;
+  border-radius: 6px;
   height: 100%;
 }
 @media (max-width: 576px) {
@@ -7036,7 +7036,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   align-items: center;
   flex-direction: column;
   gap: 15px;
-  border-radius: 20px;
+  border-radius: 6px;
   z-index: 99;
 }
 @media (min-width: 1200px) and (max-width: 1399px) {
@@ -7055,7 +7055,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 ========================================*/
 .package-card {
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 6px;
   background-color: var(--white-color);
   box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.08);
   position: relative;
@@ -7079,10 +7079,10 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   position: relative;
   overflow: hidden;
   display: block;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .package-card .package-card-img-wrap .card-img img {
-  border-radius: 10px;
+  border-radius: 6px;
   transition: all 0.5s ease-out;
 }
 .package-card .package-card-img-wrap .card-img::before {
@@ -7093,7 +7093,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background: linear-gradient(1deg, rgba(21, 47, 0, 0.56) 1.03%, rgba(21, 47, 0, 0) 90.67%);
-  border-radius: 10px;
+  border-radius: 6px;
   z-index: 1;
 }
 .package-card .package-card-img-wrap .card-img::after {
@@ -7434,7 +7434,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   display: flex;
   align-items: center;
   gap: 20px;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid #EEE;
   transition: 0.5s;
 }
@@ -7805,7 +7805,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
        columns: 5;
   gap: 0;
   margin-bottom: 50px;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (max-width: 576px) {
   .package-card-tab-section .package-card-with-tab .nav-pills .nav-item {
@@ -7842,7 +7842,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .package-card-tab-section .package-card-with-tab .nav-pills .nav-item:first-child .nav-link {
-  border-radius: 10px 0 0 10px;
+  border-radius: 6px 0 0 10px;
 }
 @media (max-width: 991px) {
   .package-card-tab-section .package-card-with-tab .nav-pills .nav-item:first-child .nav-link {
@@ -8427,7 +8427,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   display: none;
 }
 .banner2-card.five img {
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (max-width: 576px) {
   .banner2-card.five img {
@@ -8437,7 +8437,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .banner2-card.five::before {
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .banner2-card.five .banner2-content-wrap {
   background-image: url(../img/home3/vector/banner2-content-bg2.svg);
@@ -8581,7 +8581,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .banner2-card.six img {
   height: 100%;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .banner2-card.six::before {
   display: none;
@@ -8659,7 +8659,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 ========================================*/
 .tesimonial-card-wrapper .tesimonial-card {
   padding: 35px 30px 25px 30px;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid rgba(34, 34, 34, 0.1);
   background: var(--white-color);
   position: relative;
@@ -8928,7 +8928,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .testimonial-section .testimonial-wrapper .testimonial-nav-area .nav-pills {
   background-color: var(--white-color);
-  border-radius: 10px;
+  border-radius: 6px;
   margin-bottom: 50px;
 }
 @media (max-width: 576px) {
@@ -9940,17 +9940,17 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   16.Home1 Visa section
 ========================================*/
 .package-card2 {
-  border-radius: 10px;
+  border-radius: 6px;
   position: relative;
 }
 .package-card2 > a {
   display: block;
   position: relative;
-  border-radius: 10px;
+  border-radius: 6px;
   overflow: hidden;
 }
 .package-card2 > a img {
-  border-radius: 10px;
+  border-radius: 6px;
   transition: 0.5s ease-out;
 }
 .package-card2 > a::before {
@@ -9961,7 +9961,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background: rgba(16, 12, 8, 0.1);
-  border-radius: 10px;
+  border-radius: 6px;
   z-index: 1;
 }
 .package-card2 .eg-tag {
@@ -10114,7 +10114,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 @media (max-width: 576px) {
   .banner3-section .banner3-content {
     padding: 50px 20px;
-    border-radius: 10px;
+    border-radius: 6px;
   }
 }
 .banner3-section .banner3-content h2 {
@@ -10160,7 +10160,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   margin: 0 auto;
   border: 1px solid;
   border-color: var(--primary-color1);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .banner3-section .banner3-content .from-inner input {
   background: transparent;
@@ -10930,11 +10930,11 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 6px;
   transition: 0.5s;
 }
 .destination-card2 .destination-card-img img {
-  border-radius: 10px;
+  border-radius: 6px;
   transition: 0.5s;
   height: 250px !important;
   width: 500px !important;
@@ -10952,7 +10952,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background: linear-gradient(180deg, rgba(16, 12, 8, 0) 0%, rgba(16, 12, 8, 0.8) 100%);
-  border-radius: 10px;
+  border-radius: 6px;
   z-index: 1;
 }
 .destination-card2 .batch {
@@ -11995,7 +11995,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .package-card3.style-5 {
   border: 1px solid transparent;
   box-shadow: 0px 0px 25px 0px rgba(16, 12, 8, 0.08);
-  border-radius: 10px;
+  border-radius: 6px;
   transition: 0.5s;
 }
 .package-card3.style-5 .package-card-img {
@@ -12228,7 +12228,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .home2-about-section .about-content .facility-card {
   background-color: rgba(var(--primary-color1-opc), 0.1);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 13px 22px;
   display: flex;
   align-items: center;
@@ -12367,7 +12367,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   padding: 15px 12px;
   max-width: 165px;
   width: 100%;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .home2-about-section .about-img-wrap .experience h3 {
   color: var(--white-color);
@@ -12469,7 +12469,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .single-activity.two {
   flex-direction: column;
   align-items: center;
-  border-radius: 10px;
+  border-radius: 6px;
   background: rgba(255, 255, 255, 0.15);
   -webkit-backdrop-filter: blur(2px);
           backdrop-filter: blur(2px);
@@ -12958,7 +12958,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   height: 100%;
 }
 .banner4-card img {
-  border-radius: 10px;
+  border-radius: 6px;
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
@@ -12975,7 +12975,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   background: linear-gradient(88deg, #4C7CED 1.75%, rgba(76, 124, 237, 0.97) 24.14%, rgba(76, 124, 237, 0.95) 41.61%, rgba(76, 124, 237, 0) 98.26%);
   width: 100%;
   height: 100%;
-  border-radius: 10px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
 }
@@ -13237,7 +13237,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .home2-testimonial-section .testimonial-content-wrapper .review-wrap .rating-area .single-rating a {
   background-color: #243123;
   padding: 14px 23px;
-  border-radius: 10px;
+  border-radius: 6px;
   display: block;
   transition: 0.5s;
 }
@@ -13285,12 +13285,12 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .teams-card {
   position: relative;
   border: 1px solid rgba(16, 12, 8, 0.1);
-  border-radius: 10px;
+  border-radius: 6px;
   transition: 0.5s ease-in-out;
   overflow: hidden;
 }
 .teams-card > img {
-  border-radius: 10px;
+  border-radius: 6px;
   width: 100%;
 }
 @media (max-width: 767px) {
@@ -13337,7 +13337,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   background-color: var(--white-color);
   text-align: center;
   padding: 25px 20px;
-  border-radius: 10px;
+  border-radius: 6px;
   width: 100%;
   margin: 0 auto;
   line-height: 1;
@@ -13393,7 +13393,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   flex-direction: column;
   align-items: center;
   gap: 45px;
-  border-radius: 10px 0 0 10px;
+  border-radius: 6px 0 0 10px;
   opacity: 0;
   transform: scaleX(0);
   transform-origin: left;
@@ -13465,7 +13465,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .teams-card:hover .teams-img img {
   min-width: unset;
   height: unset;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .teams-card:hover .teams-content {
   background-color: var(--primary-color1);
@@ -13626,7 +13626,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   .banner5-card {
     flex-direction: column;
     padding: 35px 25px;
-    border-radius: 20px;
+    border-radius: 6px;
   }
 }
 @media (max-width: 576px) {
@@ -13981,7 +13981,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   margin: 0 auto;
   border: 1px solid var(--primary-color1);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .banner6-section .banner6-content .from-inner input {
   background: transparent;
@@ -15117,7 +15117,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .accordion-with-tab-section .accordion-with-tab-content {
   padding: 80px 35px 80px 125px;
   background-color: #F3F8F6;
-  border-radius: 20px;
+  border-radius: 6px;
   margin-left: -90px;
   display: flex;
   flex-direction: column;
@@ -15138,7 +15138,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 @media (max-width: 767px) {
   .accordion-with-tab-section .accordion-with-tab-content {
     padding: 50px 25px;
-    border-radius: 10px;
+    border-radius: 6px;
   }
 }
 @media (max-width: 576px) {
@@ -15730,7 +15730,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 ========================================*/
 .testimonial-card2 {
   text-align: center;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid rgba(34, 34, 34, 0.1);
   background-image: url(../img/home3/testimonial-card-bg.png), linear-gradient(180deg, whitesmoke 0%, whitesmoke 100%);
   background-size: cover;
@@ -15866,7 +15866,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .testimonial-card2.style-2 {
   background-image: url(../img/home4/home4-testimonial-card-bg.png), linear-gradient(180deg, #2d3330 0%, #2d3330 100%);
-  border-radius: 20px;
+  border-radius: 6px;
 }
 .testimonial-card2.style-2 h4 {
   color: var(--white-color);
@@ -16277,7 +16277,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .teams-card2.style-4 .teams-img .social-list {
   width: unset;
-  border-radius: 10px 10px 0px 0px;
+  border-radius: 6px 10px 0px 0px;
   padding: 0;
   gap: 0;
   left: 50%;
@@ -16303,7 +16303,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   border: unset;
 }
 .teams-card2.style-4 .teams-content {
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 20px;
   border: 1px solid rgba(16, 12, 8, 0.15);
   background: var(--white-color);
@@ -16429,7 +16429,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   line-height: 1;
 }
 .instagram-slider-section .instagram-slider-wrapper .instagram-slider-img img {
-  border-radius: 10px 10px 0px 0px;
+  border-radius: 6px 10px 0px 0px;
 }
 @media (max-width: 576px) {
   .instagram-slider-section .instagram-slider-wrapper .instagram-slider-img img {
@@ -16444,7 +16444,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background: rgba(16, 12, 8, 0.4);
-  border-radius: 10px 10px 0px 0px;
+  border-radius: 6px 10px 0px 0px;
 }
 .instagram-slider-section .instagram-slider-wrapper .instagram-slider-img .overlay {
   position: absolute;
@@ -16453,7 +16453,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background: rgba(var(--primary-color1-opc), 0.5);
-  border-radius: 10px 10px 0px 0px;
+  border-radius: 6px 10px 0px 0px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16906,7 +16906,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   align-items: center;
   gap: 10px;
   padding: 17px 25px;
-  border-radius: 10px;
+  border-radius: 6px;
   background: rgba(var(--primary-color1-opc), 0.1);
   -webkit-backdrop-filter: blur(32px);
           backdrop-filter: blur(32px);
@@ -17075,7 +17075,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   background-size: cover;
   background-repeat: no-repeat;
   padding: 0 0 0 50px;
-  border-radius: 10px;
+  border-radius: 6px;
   overflow: hidden;
 }
 @media (min-width: 1200px) and (max-width: 1399px) {
@@ -19090,7 +19090,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .home5-about-section .about-img-wrap .about-top-img img {
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (max-width: 1199px) {
   .home5-about-section .about-img-wrap .about-top-img img {
@@ -19105,7 +19105,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background: rgba(16, 12, 8, 0.2);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .home5-about-section .about-img-wrap .about-bottom-img {
   min-width: 376px;
@@ -19114,7 +19114,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   position: relative;
 }
 .home5-about-section .about-img-wrap .about-bottom-img img {
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .home5-about-section .about-img-wrap .about-bottom-img::before {
   content: "";
@@ -19124,7 +19124,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background: rgba(16, 12, 8, 0.2);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (max-width: 1199px) {
   .home5-about-section .about-img-wrap .about-bottom-img {
@@ -19148,7 +19148,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .home5-about-section .about-content .facility-card {
   background-color: rgba(var(--primary-color1-opc), 0.1);
-  border-radius: 10px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   transform: rotate(-3deg);
@@ -19271,18 +19271,18 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   55 .Home5 Destination Card Slider section
 ========================================*/
 .destination-card3 {
-  border-radius: 10px;
+  border-radius: 6px;
   position: relative;
 }
 .destination-card3 .destination-card-img {
   position: relative;
   display: block;
-  border-radius: 10px 10px 0 0;
+  border-radius: 6px 10px 0 0;
   overflow: hidden;
   transition: all 0.5s ease-out;
 }
 .destination-card3 .destination-card-img img {
-  border-radius: 10px 10px 0 0;
+  border-radius: 6px 10px 0 0;
   transition: all 0.5s ease-out;
 }
 .destination-card3 .destination-card-img::before {
@@ -19293,7 +19293,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   width: 100%;
   height: 100%;
   background: rgba(16, 12, 8, 0.2);
-  border-radius: 10px 10px 0 0;
+  border-radius: 6px 10px 0 0;
   z-index: 1;
 }
 .destination-card3 .destination-card-content {
@@ -19347,7 +19347,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   text-transform: capitalize;
   display: inline-block;
   padding: 7px 16px;
-  border-radius: 10px 0 10px 0;
+  border-radius: 6px 0 10px 0;
   background-color: var(--primary-color1);
 }
 .destination-card3:hover .destination-card-img img {
@@ -19388,7 +19388,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 @media (max-width: 767px) {
   .destination-card3.location-card .destination-card-content {
-    border-radius: 10px;
+    border-radius: 6px;
   }
 }
 @media (max-width: 576px) {
@@ -19711,7 +19711,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center center;
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 160px 0 160px 80px;
 }
 @media (min-width: 1400px) and (max-width: 1599px) {
@@ -20209,7 +20209,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .home5-testimonal-slider-section .rating-area li {
   background-color: var(--white-color);
-  border-radius: 10px;
+  border-radius: 6px;
   box-shadow: 0px 0px 45px 0px rgba(0, 0, 0, 0.08);
   padding: 10px 22px;
 }
@@ -20625,7 +20625,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(var(--primary-color1-opc), 0.5);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (max-width: 576px) {
   .home5-banner3-section .home5-banner3-content .from-inner {
@@ -21121,7 +21121,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .destination-card4 .card-content-wrap .batch ul {
   background-color: var(--primary-color2);
   padding: 8px 20px;
-  border-radius: 10px 10px 0px 0px;
+  border-radius: 6px 10px 0px 0px;
   display: inline-flex;
   align-items: center;
   gap: 16px;
@@ -22482,7 +22482,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   }
 }
 .destination-location-gallery .nav-pills .nav-item .nav-link {
-  border-radius: 10px;
+  border-radius: 6px;
   background: rgba(221, 238, 214, 0.5);
   background-size: cover;
   background-repeat: no-repeat;
@@ -22702,7 +22702,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 ========================================*/
 .contact-page .single-contact {
   border: 1px solid #eee;
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 20px 50px;
   display: flex;
   align-items: center;
@@ -22763,7 +22763,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 
 .contact-form-area {
   background: linear-gradient(125deg, rgba(99, 171, 69, 0.1) 0%, rgba(251, 176, 59, 0.1) 100%);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 60px 70px;
 }
 @media (max-width: 1399px) {
@@ -23313,7 +23313,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 
 .checkout-page .inquiry-form {
-  border-radius: 10px;
+  border-radius: 6px;
   background: linear-gradient(125deg, rgba(99, 171, 69, 0.1) 0%, rgba(251, 176, 59, 0.1) 100%);
   padding: 45px 35px 50px;
 }
@@ -23861,7 +23861,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .cart-page .cart-order-sum-area .order-summary-wrap {
   padding: 40px;
   border: 1px solid #eee;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (min-width: 992px) and (max-width: 1199px) {
   .cart-page .cart-order-sum-area .order-summary-wrap {
@@ -24561,7 +24561,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   background: linear-gradient(125deg, rgba(99, 171, 69, 0.1) 0%, rgba(251, 176, 59, 0.1) 100%);
   box-shadow: 4px 3px 40px 0px rgba(16, 33, 34, 0.06);
   padding: 50px 40px;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (min-width: 992px) and (max-width: 1199px) {
   .product-details-description .product-details-description-tab .review-form {
@@ -24995,7 +24995,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 
 .room-details-area .room-img-group {
-  border-radius: 10px;
+  border-radius: 6px;
   background: #FFF;
   padding: 10px;
   box-shadow: 0px 4px 25px 0px rgba(0, 0, 0, 0.08);
@@ -25009,7 +25009,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   -o-object-fit: cover;
      object-fit: cover;
   height: 100%;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (max-width: 767px) {
   .room-details-area .room-img-group .gallery-img-wrap img {
@@ -25035,7 +25035,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   flex-direction: column;
   transition: all 0.45s;
   transform: scale(0.4);
-  border-radius: 10px;
+  border-radius: 6px;
   opacity: 0;
 }
 .room-details-area .room-img-group .gallery-img-wrap a i {
@@ -25061,7 +25061,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   flex-direction: column;
   transition: all 0.45s;
   transform: scale(0.4);
-  border-radius: 10px;
+  border-radius: 6px;
   opacity: 0;
 }
 .room-details-area .room-img-group .gallery-img-wrap button i {
@@ -25335,7 +25335,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 
 .booking-form-wrap {
-  border-radius: 10px;
+  border-radius: 6px;
   background: linear-gradient(125deg, rgba(99, 171, 69, 0.1) 0%, rgba(251, 176, 59, 0.1) 100%);
   border-radius: 5px;
   padding: 25px 25px;
@@ -25769,7 +25769,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .review-box .modal .modal-dialog .modal-content .modal-body {
   padding: 0;
   background: linear-gradient(125deg, rgba(99, 171, 69, 0.1) 0%, rgba(251, 176, 59, 0.1) 100%);
-  border-radius: 10px;
+  border-radius: 6px;
   position: relative;
 }
 .review-box .modal .modal-dialog .modal-content .modal-body .btn-close {
@@ -25981,7 +25981,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 
 .package-details-area .package-img-group {
-  border-radius: 10px;
+  border-radius: 6px;
   background: #FFF;
   padding: 10px;
   box-shadow: 0px 4px 25px 0px rgba(0, 0, 0, 0.08);
@@ -25995,7 +25995,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   -o-object-fit: cover;
      object-fit: cover;
   height: 100%;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 @media (max-width: 767px) {
   .package-details-area .package-img-group .gallery-img-wrap img {
@@ -26021,7 +26021,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   flex-direction: column;
   transition: all 0.45s;
   transform: scale(0.4);
-  border-radius: 10px;
+  border-radius: 6px;
   opacity: 0;
 }
 .package-details-area .package-img-group .gallery-img-wrap a i {
@@ -26047,7 +26047,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   flex-direction: column;
   transition: all 0.45s;
   transform: scale(0.4);
-  border-radius: 10px;
+  border-radius: 6px;
   opacity: 0;
 }
 .package-details-area .package-img-group .gallery-img-wrap button i {
@@ -27483,16 +27483,16 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .range-wrap .noUi-background {
   background: rgba(33, 33, 33, 0.5);
   height: 5px;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .range-wrap .noUi-connect {
   background: var(--primary-color1);
   transition: background 450ms;
-  border-radius: 10px;
+  border-radius: 6px;
   height: 5px;
 }
 .range-wrap .noUi-target {
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 /*=====================================
@@ -27902,7 +27902,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .package-search-filter-wrapper .filter-group {
   background-color: var(--white-color);
   border: 1px solid rgba(99, 171, 69, 0.1);
-  border-radius: 20px;
+  border-radius: 6px;
   box-shadow: 0px 4px 25px 0px rgba(0, 0, 0, 0.08);
   padding: 40px 30px;
 }
@@ -27944,7 +27944,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   display: flex;
   align-items: center;
   gap: 10px;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid rgba(16, 12, 8, 0.15);
   padding: 11px 15px;
   width: 100%;
@@ -28054,7 +28054,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 }
 .package-search-filter-wrapper .filter-group form .filter-area .single-search-box .searchbox-input .custom-select-dropdown .custom-select-wrap::-webkit-scrollbar-thumb {
   background-color: #ddd; /* color of the scroll thumb */
-  border-radius: 20px; /* creates padding around scroll thumb */
+  border-radius: 6px; /* creates padding around scroll thumb */
 }
 .package-search-filter-wrapper .filter-group form .filter-area .single-search-box .searchbox-input .custom-select-dropdown .custom-select-wrap.no-scroll {
   overflow-y: initial;
@@ -28349,7 +28349,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
   white-space: nowrap;
   background-color: var(--primary-color1);
   padding: 21px 44px;
-  border-radius: 10px;
+  border-radius: 6px;
   overflow: hidden;
   position: relative;
   z-index: 1;
@@ -29356,7 +29356,7 @@ header.style-3.four .nav-right .icon-list li:first-child svg {
 .cancellation-policy-area {
     border: 1px solid #eee;
     padding: 25px;
-    border-radius: 10px;
+    border-radius: 6px;
     background: #fff7f7;
 }
 

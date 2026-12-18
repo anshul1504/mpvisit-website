@@ -19,117 +19,35 @@
             </div>
         </div>
     </div>
-    <!-- Start Activitis section -->
-    <div class="activites-pages pt-120 mb-120">
+    <div class="mp-packages-page mp-hotels-page mb-120">
         <div class="container">
+            <form method="get" class="mp-filterbar">
+                <div class="mp-fb-field mp-fb-grow"><label>Search</label><input type="search" name="q" value="{{ q }}" placeholder="Activity or place..." class="mp-fb-input"></div>
+                <div class="mp-fb-field"><label>Location</label>
+                    <select name="location" onchange="this.form.submit()"><option value="">All Locations</option>{% for l in locations %}<option value="{{ l.slug }}" {% if selected_location == l.slug %}selected{% endif %}>{{ l.name }}</option>{% endfor %}</select></div>
+                <div class="mp-fb-field"><label>Category / Season</label>
+                    <select name="category" onchange="this.form.submit()"><option value="">All</option>{% for c in categories %}<option value="{{ c.slug }}" {% if selected_category == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+                <button type="submit" class="mp-fb-go"><i class="bi bi-search"></i></button>
+                {% if q or selected_location or selected_category %}<a href="{% url 'activities:list' %}" class="mp-fb-clear"><i class="bi bi-x-circle"></i> Clear</a>{% endif %}
+            </form>
+            <p class="mp-result-count">Showing <strong>{{ total }}</strong> activit{{ total|pluralize:"y,ies" }}{% if page_obj.paginator.num_pages > 1 %} &middot; Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}{% endif %}</p>
             <div class="row g-4">
-                <div class="col-xl-4 d-none d-xl-block">
-                    <div class="sidebar-area">
-                        <form method="get">
-                            <!-- LOCATION FILTER -->
-                            <div class="single-widget mb-30">
-                                <h5 class="widget-title">Location</h5>
-                                <ul class="category-list">
-                                    {% for loc in locations %}
-                                        <li>
-                                            <label class="d-flex align-items-center gap-2">
-                                                <input type="checkbox"
-                                                       name="location"
-                                                       value="{{ loc.slug }}"
-                                                       {% if loc.slug in selected_locations %}checked{% endif %}
-                                                       onchange="this.form.submit();">
-                                                <span>{{ loc.name }}</span>
-                                            </label>
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                            <!-- CATEGORY FILTER -->
-                            <div class="single-widget mb-30">
-                                <h5 class="widget-title">Category</h5>
-                                <ul class="category-list">
-                                    {% for cat in categories %}
-                                        <li>
-                                            <label class="d-flex align-items-center gap-2">
-                                                <input type="checkbox"
-                                                       name="category"
-                                                       value="{{ cat.slug }}"
-                                                       {% if cat.slug in selected_categories %}checked{% endif %}
-                                                       onchange="this.form.submit();">
-                                                <span>{{ cat.name }}</span>
-                                            </label>
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                            {% if selected_locations or selected_categories %}
-                                <a href="{% url 'activities:list' %}" class="primary-btn2 w-100">Clear Filters</a>
-                            {% endif %}
-                        </form>
-                    </div>
-                </div>
-                <div class="col-xl-8 order-lg-2 order-1">
+                <div class="col-12">
                     <div class="row g-4">
                         {% for activity in activities %}
-                            <div class="col-xl-6 col-lg-6 col-sm-6">
-                                <div class="package-card transport-card-pro">
-                                    <!-- IMAGE -->
-                                    <div class="package-card-img-wrap">
-                                        <img src="{{ activity.cover_image.url }}" alt="{{ activity.title }}">
-                                        {% if activity.locations.exists %}
-                                            <div class="batch">
-                                                <div class="location">
-                                                    <i class="bi bi-geo-alt"></i>
-                                                    <ul class="location-list">
-                                                        {% for loc in activity.locations.all %}<li>{{ loc.name }}</li>{% endfor %}
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        {% endif %}
+                            <div class="col-lg-4 col-md-6">
+                                <div class="mp-hotel-card">
+                                    <div class="mp-hotel-img">
+                                        {% if activity.cover_image %}<img src="{{ activity.cover_image.url }}" alt="{{ activity.title }}" loading="lazy">{% endif %}
+                                        {% with loc=activity.locations.all|first %}{% if loc %}<span class="mp-hotel-city"><i class="bi bi-geo-alt-fill"></i> {{ loc.name }}</span>{% endif %}{% endwith %}
                                     </div>
-                                    <!-- CONTENT -->
-                                    <div class="package-card-content">
-                                        <!-- TITLE -->
-                                        <div class="card-content-top">
-                                            <h5 class="mb-10">{{ activity.title }}</h5>
-                                            <!-- META INFO -->
-                                            <ul class="meta-list transport-meta mb-10">
-                                                {% if activity.locations.exists %}
-                                                    <li>
-                                                        <i class="bi bi-geo-alt-fill"></i>
-                                                        {% for loc in activity.locations.all %}
-                                                            {{ loc.name }}
-                                                            {% if not forloop.last %},{% endif %}
-                                                        {% endfor %}
-                                                    </li>
-                                                {% endif %}
-                                                {% if activity.category %}
-                                                    <li>
-                                                        <i class="bi bi-tags-fill"></i>
-                                                        {{ activity.category.name }}
-                                                    </li>
-                                                {% endif %}
-                                            </ul>
-                                            <!-- SHORT DESCRIPTION -->
-                                            {% if activity.short_description %}<p>{{ activity.short_description|striptags|truncatewords:18 }}</p>{% endif %}
-                                        </div>
-                                        <!-- ACTIONS -->
-                                        <div class="content-bottom">
-                                            <div class="d-flex gap-2">
-                                                <!-- ENQUIRE -->
-                                                <a href="javascript:void(0)"
-                                                   class="primary-btn2 w-50 text-center"
-                                                   onclick="openActivityEnquiry('{{ activity.id }}','{{ activity.title }}')">
-                                                    Enquire Now
-                                                </a>
-                                                <!-- WHATSAPP -->
-                                                <a href="https://wa.me/{{ activity.whatsapp_number|default:'919999999999' }}?text= Hi%20Team,%0A I%20am%20interested%20in%20the%20following%20activity:%0A %0A Activity:%20{{ activity.title }}%0A {% for loc in activity.locations.all %} Location:%20{{ loc.name }}%0A {% endfor %} %0A Please%20share%20details%20and%20availability."
-                                                   target="_blank"
-                                                   class="primary-btn2 w-50 text-center">
-                                                    <i class="bx bxl-whatsapp"></i>
-                                                    WhatsApp
-                                                </a>
-                                            </div>
+                                    <div class="mp-hotel-body">
+                                        <div class="mp-act-tags">{% for c in activity.categories.all|slice:":2" %}<span>{{ c.name }}</span>{% endfor %}</div>
+                                        <h5>{{ activity.title }}</h5>
+                                        <p>{{ activity.short_description|striptags|truncatewords:18 }}</p>
+                                        <div class="mp-hotel-foot">
+                                            <a href="javascript:void(0)" class="primary-btn2" onclick="openActivityEnquiry('{{ activity.id }}','{{ activity.title|escapejs }}')">Enquire Now</a>
+                                            <a class="whatsapp-btn" target="_blank" rel="noopener" href="https://wa.me/{{ activity.whatsapp_number|default:'919669667615' }}?text=Hi%20Team%2C%20I%20am%20interested%20in%20{{ activity.title|urlencode }}.%20Please%20share%20details%20and%20availability."><i class="bx bxl-whatsapp"></i> WhatsApp</a>
                                         </div>
                                     </div>
                                 </div>
@@ -138,35 +56,13 @@
                             <div class="mp-empty"><i class="bi bi-compass"></i><h5>No activities available right now</h5><p>New options are being added. Share your requirements and our team will arrange a customised quote.</p><a class="primary-btn1" href="https://wa.me/919669667615?text=Hi%20MP%20Visit%2C%20I%20need%20help%20with%20activities" target="_blank">Ask on WhatsApp</a> <a class="primary-btn1 mp-outline" href="/pages/contact/">Contact Us</a></div>
                         {% endfor %}
                     </div>
-                    <!-- PAGINATION -->
-                    <div class="row mt-70">
-                        <div class="col-lg-12">
-                            <nav class="inner-pagination-area mt-50">
-                                <ul class="pagination-list">
-                                    {% if page_obj.has_previous %}
-                                        <li>
-                                            <a href="?page={{ page_obj.previous_page_number }}">
-                                                <i class="bi bi-chevron-left"></i>
-                                            </a>
-                                        </li>
-                                    {% endif %}
-                                    {% for num in page_obj.paginator.page_range %}
-                                        <li>
-                                            <a href="?page={{ num }}"
-                                               class="{% if page_obj.number == num %}active{% endif %}">{{ num }}</a>
-                                        </li>
-                                    {% endfor %}
-                                    {% if page_obj.has_next %}
-                                        <li>
-                                            <a href="?page={{ page_obj.next_page_number }}">
-                                                <i class="bi bi-chevron-right"></i>
-                                            </a>
-                                        </li>
-                                    {% endif %}
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
+                    {% if page_obj.paginator.num_pages > 1 %}
+                    <nav class="mp-pagination">
+                        {% if page_obj.has_previous %}<a class="mp-pg-btn" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}"><i class="bi bi-chevron-left"></i> Prev</a>{% endif %}
+                        {% for n in page_range %}{% if n == page_obj.paginator.ELLIPSIS %}<span class="mp-pg-dots">&hellip;</span>{% elif n == page_obj.number %}<span class="mp-pg-num active">{{ n }}</span>{% else %}<a class="mp-pg-num" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ n }}">{{ n }}</a>{% endif %}{% endfor %}
+                        {% if page_obj.has_next %}<a class="mp-pg-btn" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Next <i class="bi bi-chevron-right"></i></a>{% endif %}
+                    </nav>
+                    {% endif %}
                 </div>
             </div>
         </div>

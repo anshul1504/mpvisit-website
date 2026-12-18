@@ -27,7 +27,7 @@ def home(request):
 
     context = {
         "blog_main": blogs[:1],  # Left big card (1 blog)
-        "blog_list": blogs[1:5],  # Right side cards (4 blogs)
+        "blog_list": blogs[1:4],  # Right side cards (3 blogs)
         "feature_section": FeatureSection.objects.filter(is_active=True).first(),
         "features": Feature.objects.filter(is_active=True),
         "activity_section": section,

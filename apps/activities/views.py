@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
 
@@ -5,33 +6,37 @@ from .models import Activity, ActivityCategory, ActivityLocation
 
 
 def activities_list(request):
+    qs = Activity.objects.filter(is_active=True).prefetch_related("locations", "categories").order_by("-created_at")
 
-    qs = Activity.objects.filter(is_active=True).order_by("-created_at")
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(short_description__icontains=q) | Q(locations__name__icontains=q)).distinct()
 
-    # LOCATION FILTER
-    location_slugs = request.GET.getlist("location")
-    if location_slugs:
-        qs = qs.filter(locations__slug__in=location_slugs).distinct()
+    selected_location = request.GET.get("location", "")
+    if selected_location:
+        qs = qs.filter(locations__slug=selected_location).distinct()
 
-    # CATEGORY FILTER
-    category_slugs = request.GET.getlist("category")
-    if category_slugs:
-        qs = qs.filter(categories__slug__in=category_slugs).distinct()
+    selected_category = request.GET.get("category", "")
+    if selected_category:
+        qs = qs.filter(categories__slug=selected_category).distinct()
 
-    # PAGINATION
     paginator = Paginator(qs, 9)
-    page_number = request.GET.get("page")
-    page_obj = paginator.get_page(page_number)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    params = request.GET.copy()
+    params.pop("page", None)
 
     context = {
         "activities": page_obj,
         "page_obj": page_obj,
-        "locations": ActivityLocation.objects.all(),
-        "categories": ActivityCategory.objects.all(),
-        "selected_locations": location_slugs,
-        "selected_categories": category_slugs,
+        "page_range": paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1),
+        "total": paginator.count,
+        "q": q,
+        "locations": ActivityLocation.objects.filter(activities__is_active=True).distinct().order_by("name"),
+        "categories": ActivityCategory.objects.filter(activities__is_active=True).distinct().order_by("name"),
+        "selected_location": selected_location,
+        "selected_category": selected_category,
+        "query_string": params.urlencode(),
     }
-
     return render(request, "frontend/activities/activities.html", context)
 
 

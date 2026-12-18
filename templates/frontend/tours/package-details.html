@@ -41,7 +41,7 @@
         </div>
     </div>
     <!-- Start Room Details section -->
-    <div class="package-details-area pt-120 mb-120 position-relative">
+    <div class="package-details-area pt-60 mb-120 position-relative">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -96,169 +96,77 @@
                     {% endfor %}
                 </div>
             {% endif %}
-            <div class="row g-xl-4 gy-5">
+            <div class="row g-xl-5 gy-5">
                 <div class="col-xl-8">
-                    <h2>{{ package.title }}</h2>
-                    {% if package.price_type == "fixed" and package.show_price %}
-                        <div class="tour-price">
-                            <h3>₹{{ package.price|floatformat:0 }}</h3>
-                            <span>per person</span>
-                            {% if package.compare_price %}<del>₹{{ package.compare_price }}</del>{% endif %}
-                        </div>
-                    {% elif package.price_type == "on_request" %}
-                        <div class="tour-price">
-                            <a href="https://wa.me/{{ package.whatsapp_number|default:'919999999999' }}?text= Tour%20Enquiry%20-%20MP%20Visit%0A ---------------------------%0A Tour%20ID:%20{{ package.tour_id }}%0A Tour:%20{{ package.title }}%0A Destination:%20{% for d in package.destinations.all %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}%0A Duration:%20{{ package.days }}D%20/%20{{ package.nights }}N%0A Price:%20{% if package.price %}₹{{ package.price|floatformat:0 }}{% else %}On%20Request{% endif %}%0A %0A Please%20share%20complete%20details."
-                               target="_blank"
-                               class="primary-btn2">Get Price on WhatsApp</a>
-                        </div>
-                    {% endif %}
-                    <ul class="tour-info-metalist">
-                        <li>
-                            <svg width="14"
-                                 height="14"
-                                 viewBox="0 0 14 14"
-                                 xmlns="http://www.w3.org/2000/svg">
-                                <path d="M14 7C14 8.85652 13.2625 10.637 11.9497 11.9497C10.637 13.2625 8.85652 14 7 14C5.14348 14 3.36301 13.2625 2.05025 11.9497C0.737498 10.637 0 8.85652 0 7C0 5.14348 0.737498 3.36301 2.05025 2.05025C3.36301 0.737498 5.14348 0 7 0C8.85652 0 10.637 0.737498 11.9497 2.05025C13.2625 3.36301 14 5.14348 14 7ZM7 3.0625C7 2.94647 6.95391 2.83519 6.87186 2.75314C6.78981 2.67109 6.67853 2.625 6.5625 2.625C6.44647 2.625 6.33519 2.67109 6.25314 2.75314C6.17109 2.83519 6.125 2.94647 6.125 3.0625V7.875C6.12502 7.95212 6.14543 8.02785 6.18415 8.09454C6.22288 8.16123 6.27854 8.2165 6.3455 8.25475L9.408 10.0048C9.5085 10.0591 9.62626 10.0719 9.73611 10.0406C9.84596 10.0092 9.93919 9.93611 9.99587 9.83692C10.0525 9.73774 10.0682 9.62031 10.0394 9.50975C10.0107 9.39919 9.93982 9.30426 9.842 9.24525L7 7.62125V3.0625Z">
-                                </path>
-                            </svg>
-                            {{ package.days }} Days / {{ package.nights }} Nights
-                        </li>
-                        <li>
-                            <svg width="14"
-                                 height="14"
-                                 viewBox="0 0 14 14"
-                                 xmlns="http://www.w3.org/2000/svg">
-                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14 0.43748C14 0.372778 13.9856 0.308889 13.9579 0.250418C13.9302 0.191947 13.8898 0.140348 13.8398 0.0993396C13.7897 0.0583312 13.7312 0.0289339 13.6684 0.0132656C13.6057 -0.00240264 13.5402 -0.00395173 13.4768 0.00872996L9.1875 0.86623L4.89825 0.00872996C4.84164 -0.00258444 4.78336 -0.00258444 4.72675 0.00872996L0.35175 0.88373C0.252608 0.903546 0.163389 0.957088 0.099263 1.03525C0.0351366 1.11342 6.10593e-05 1.21138 0 1.31248L0 13.5625C3.90711e-05 13.6272 0.0144289 13.6911 0.0421328 13.7495C0.0698367 13.808 0.110165 13.8596 0.160212 13.9006C0.210259 13.9416 0.268779 13.971 0.331556 13.9867C0.394332 14.0024 0.459803 14.0039 0.52325 13.9912L4.8125 13.1337L9.10175 13.9912C9.15836 14.0025 9.21664 14.0025 9.27325 13.9912L13.6482 13.1162C13.7474 13.0964 13.8366 13.0429 13.9007 12.9647C13.9649 12.8865 13.9999 12.7886 14 12.6875V0.43748ZM4.375 12.3287V0.97123L4.8125 0.88373L5.25 0.97123V12.3287L4.89825 12.2587C4.84165 12.2474 4.78335 12.2474 4.72675 12.2587L4.375 12.3287ZM8.75 13.0287V1.67123L9.10175 1.74123C9.15836 1.75254 9.21664 1.75254 9.27325 1.74123L9.625 1.67123V13.0287L9.1875 13.1162L8.75 13.0287Z">
-                                </path>
-                            </svg>
-                            {% for dest in package.destinations.all %}
-                                {{ dest.name }}
-                                {% if not forloop.last %},{% endif %}
-                            {% endfor %}
-                        </li>
-                    </ul>
-                    {% if package.overview %}<div class="tour-overview">{{ package.overview|safe }}</div>{% endif %}
-                    <h4>Included and Excluded</h4>
-                    <div class="includ-and-exclud-area mb-20">
-                        <div class="row">
-                            <div class="col-md-6">{{ package.included|safe }}</div>
-                            <div class="col-md-6">{{ package.excluded|safe }}</div>
-                        </div>
+                    <div class="mp-pd-head">
+                        <h1 class="mp-pd-title">{{ package.title }}</h1>
+                        <ul class="mp-pd-chips">
+                            <li><i class="bi bi-clock"></i> {{ package.days }} Days / {{ package.nights }} Nights</li>
+                            <li><i class="bi bi-geo-alt"></i> {% for dest in package.destinations.all %}{{ dest.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>
+                            {% if package.tour_id %}<li><i class="bi bi-hash"></i> {{ package.tour_id }}</li>{% endif %}
+                        </ul>
                     </div>
-                    {% if package.highlights %}
-                        <div class="highlight-tour mb-20">
-                            <h4>Highlights of the Tour</h4>
-                            {{ package.highlights|safe }}
-                        </div>
-                    {% endif %}
+                    {% if package.overview %}<section class="mp-pd-sec"><h3 class="mp-pd-h"><i class="bi bi-card-text"></i> Overview</h3><div class="tour-overview">{{ package.overview|safe }}</div></section>{% endif %}
+                    {% if package.highlights %}<section class="mp-pd-sec mp-pd-highlights"><h3 class="mp-pd-h"><i class="bi bi-stars"></i> Highlights of the Tour</h3><div>{{ package.highlights|safe }}</div></section>{% endif %}
                     {% if package.itineraries.all %}
-                        <h4>Itinerary</h4>
+                    <section class="mp-pd-sec"><h3 class="mp-pd-h"><i class="bi bi-signpost-split"></i> Day-wise Itinerary</h3>
                         <div class="accordion tour-plan" id="tourPlan">
                             {% for item in package.itineraries.all %}
                                 <div class="accordion-item">
                                     <h2 class="accordion-header" id="heading{{ item.id }}">
-                                        <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
-                                                data-bs-toggle="collapse"
-                                                data-bs-target="#collapse{{ item.id }}">
-                                            <span>Day {{ item.day }} :</span> {{ item.title }}
+                                        <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ item.id }}">
+                                            <span>Day {{ item.day }}</span> {{ item.title }}
                                         </button>
                                     </h2>
-                                    <div id="collapse{{ item.id }}"
-                                         class="accordion-collapse collapse {% if forloop.first %}show{% endif %}">
+                                    <div id="collapse{{ item.id }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}">
                                         <div class="accordion-body">{{ item.description|safe }}</div>
                                     </div>
                                 </div>
                             {% endfor %}
                         </div>
+                    </section>
                     {% endif %}
-                    {% if package.cancellation_policy %}
-                        <div class="cancellation-policy-area mb-40">
-                            <h4>Cancellation Policy</h4>
-                            <div class="cancellation-box">{{ package.cancellation_policy|safe }}</div>
+                    <section class="mp-pd-sec"><h3 class="mp-pd-h"><i class="bi bi-check2-square"></i> Inclusions &amp; Exclusions</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6"><div class="mp-pd-box mp-inc"><h5><i class="bi bi-check-circle-fill"></i> Included</h5>{{ package.included|safe }}</div></div>
+                            <div class="col-md-6"><div class="mp-pd-box mp-exc"><h5><i class="bi bi-x-circle-fill"></i> Not Included</h5>{{ package.excluded|safe }}</div></div>
                         </div>
-                    {% endif %}
-                    {% if package.terms_and_conditions %}
-                        <div class="terms-area mb-40">
-                            <h4>Terms & Conditions</h4>
-                            <div class="terms-box">{{ package.terms_and_conditions|safe }}</div>
-                        </div>
-                    {% endif %}
-                    {% if package.map_embed_url %}
-                        <div class="tour-location">
-                            <h4>Location Map</h4>
-                            <div class="map-area mb-30">
-                                <iframe src="{{ package.map_embed_url }}"
-                                        width="100%"
-                                        height="450"
-                                        style="border:0"
-                                        loading="lazy"></iframe>
-                            </div>
-                        </div>
-                    {% endif %}
-                    {% if package.itinerary_file %}
-                        
-                            <a href="{% url 'tours:download-itinerary' package.slug %}"
-                               class="primary-btn2 mt-3">Download Itinerary Pdf / Word</a>
-                    {% endif %}
+                    </section>
+                    {% if package.cancellation_policy %}<section class="mp-pd-sec"><h3 class="mp-pd-h"><i class="bi bi-arrow-counterclockwise"></i> Cancellation Policy</h3><div class="mp-pd-box">{{ package.cancellation_policy|safe }}</div></section>{% endif %}
+                    {% if package.terms_and_conditions %}<section class="mp-pd-sec"><h3 class="mp-pd-h"><i class="bi bi-shield-check"></i> Terms &amp; Conditions</h3><div class="mp-pd-box">{{ package.terms_and_conditions|safe }}</div></section>{% endif %}
+                    {% if package.map_embed_url %}<section class="mp-pd-sec"><h3 class="mp-pd-h"><i class="bi bi-map"></i> Location Map</h3><div class="map-area"><iframe src="{{ package.map_embed_url }}" width="100%" height="420" style="border:0" loading="lazy"></iframe></div></section>{% endif %}
                 </div>
                 <div class="col-xl-4">
-                    <div class="booking-form-wrap mb-40">
-                        <h4>Tour Enquiry</h4>
-                        <p>Get complete details & best price for this tour.</p>
-                        
+                    <aside class="mp-pd-side">
+                        <div class="mp-pd-price">
+                            {% if package.price_type == "fixed" and package.show_price %}
+                                <span class="mp-pd-from">Starting from</span>
+                                <div class="mp-pd-amt">&#8377;{{ package.price|floatformat:0 }} <small>per person</small>{% if package.compare_price %}<del>&#8377;{{ package.compare_price }}</del>{% endif %}</div>
+                            {% else %}
+                                <span class="mp-pd-from">Price</span><div class="mp-pd-amt">On Request</div>
+                            {% endif %}
+                            <ul class="mp-pd-mini"><li><i class="bi bi-clock"></i> {{ package.days }} Days / {{ package.nights }} Nights</li><li><i class="bi bi-people"></i> Group rates available</li><li><i class="bi bi-geo-alt"></i> Private cab &amp; local assistance</li></ul>
+                            <a href="https://wa.me/{{ package.whatsapp_number|default:'919669667615' }}?text=Hi%20MP%20Visit%2C%20I%20am%20interested%20in%20{{ package.title|urlencode }}%20({{ package.tour_id }}).%20Please%20share%20complete%20details." target="_blank" rel="noopener" class="mp-pd-wa"><i class="bx bxl-whatsapp"></i> Enquire on WhatsApp</a>
+                            {% if package.itinerary_file %}<a href="{% url 'tours:download-itinerary' package.slug %}" class="mp-pd-dl"><i class="bi bi-download"></i> Download Itinerary (PDF / Word)</a>{% endif %}
+                        </div>
+                        <div class="booking-form-wrap mp-pd-form">
+                            <h4>Send Enquiry</h4>
+                            <p>Get complete details &amp; best price for this tour.</p>
                             <form method="post" action="{% url 'tours:submit-enquiry' package.slug %}">
                                 {% csrf_token %}
-                                <div class="form-inner mb-20">
-                                    <label>
-                                        Full Name <span>*</span>
-                                    </label>
-                                    <input type="text" name="name" required>
-                                </div>
-                                <div class="form-inner mb-20">
-                                    <label>
-                                        Email Address <span>*</span>
-                                    </label>
-                                    <input type="email" name="email" required>
-                                </div>
-                                <div class="form-inner mb-20">
-                                    <label>
-                                        Phone Number <span>*</span>
-                                    </label>
-                                    <input type="text" name="phone" required>
-                                </div>
-                                <div class="form-inner mb-30">
-                                    <label>Your Message</label>
-                                    <textarea name="message"
-                                              rows="4"
-                                              placeholder="I am interested in {{ package.title }}"></textarea>
-                                </div>
+                                <div class="form-inner mb-20"><label>Full Name <span>*</span></label><input type="text" name="name" required></div>
+                                <div class="form-inner mb-20"><label>Email Address <span>*</span></label><input type="email" name="email" required></div>
+                                <div class="form-inner mb-20"><label>Phone Number <span>*</span></label><input type="text" name="phone" required></div>
+                                <div class="form-inner mb-20"><label>Your Message</label><textarea name="message" rows="3" placeholder="I am interested in {{ package.title }}"></textarea></div>
                                 <button type="submit" class="primary-btn1 two w-100">Send Enquiry</button>
                             </form>
-                        
-                    </div>
-                    {% if package.offer_text and not package.offer_image %}
-                        <div class="mp-offer-box">
-                            <h5>🎁 Special Offer</h5>
-                            <p>{{ package.offer_text }}</p>
-                            <a href="https://wa.me/{{ package.whatsapp_number|default:'919669667615' }}?text=Hi%20MP%20Visit%2C%20I%20am%20interested%20in%20{{ package.title|urlencode }}%20({{ package.tour_id }})" target="_blank" class="primary-btn1">Book on WhatsApp</a>
                         </div>
-                    {% endif %}
-                    {% if package.offer_image %}
-                        <!-- 🎁 OFFER CARD -->
-                        <div class="banner2-card offer-card">
-                            {% if package.offer_image %}<img src="{{ package.offer_image.url }}" alt="Tour Offer">{% endif %}
-                            <div class="banner2-content-wrap">
-                                <div class="banner2-content text-center">
-                                    <h5 class="text-white mb-10">{{ package.offer_text }}</h5>
-                                    {% if package.price_type == "on_request" %}
-                                        <a href="https://wa.me/{{ package.whatsapp_number|default:'919999999999' }}?text= Tour%20Enquiry%20-%20MP%20Visit%0A ---------------------------%0A Tour%20ID:%20{{ package.tour_id }}%0A Tour:%20{{ package.title }}%0A Destination:%20{% for d in package.destinations.all %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}%0A Duration:%20{{ package.days }}D%20/%20{{ package.nights }}N%0A Price:%20{% if package.price %}₹{{ package.price|floatformat:0 }}{% else %}On%20Request{% endif %}%0A %0A Please%20share%20complete%20details."
-                                           target="_blank"
-                                           class="primary-btn2 mt-10">Get Offer on WhatsApp</a>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </div>
-                    {% endif %}
+                        {% if package.offer_image %}
+                            <div class="mp-pd-offer"><img src="{{ package.offer_image.url }}" alt="Tour Offer">{% if package.offer_text %}<p>{{ package.offer_text }}</p>{% endif %}</div>
+                        {% elif package.offer_text %}
+                            <div class="mp-offer-box"><h5>Special Offer</h5><p>{{ package.offer_text }}</p></div>
+                        {% endif %}
+                    </aside>
                 </div>
             </div>
         </div>
